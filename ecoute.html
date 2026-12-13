@@ -44,7 +44,7 @@ p{font-size:17px;margin-bottom:14px}
 label.q,.q{display:block;font-family:var(--serif);font-size:19px;color:var(--creme);margin-bottom:6px;line-height:1.35}
 .oblig{display:inline-block;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;background:var(--or);color:var(--nuit);border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:middle}
 .aide{font-size:15px;color:var(--texte-doux);margin-bottom:10px}
-input[type=text],input[type=email],textarea{width:100%;background:rgba(10,21,36,.6);border:1px solid var(--ligne);border-radius:10px;
+input[type=text],input[type=email],input[type=time],select,textarea{width:100%;background:rgba(10,21,36,.6);border:1px solid var(--ligne);border-radius:10px;
   color:var(--creme);font:inherit;font-size:17px;padding:13px 14px;outline:none;transition:border-color .2s}
 textarea{min-height:100px;resize:vertical}
 input:focus,textarea:focus{border-color:var(--or)}
@@ -95,6 +95,12 @@ footer a{font-size:14px;text-decoration:none;color:var(--texte-doux);margin-left
 .action .sur{margin-bottom:10px}
 .action p{font-family:var(--serif);font-size:19px;color:var(--creme);margin:0}
 .action p.sur{font-family:var(--sans);font-size:13px;color:var(--or);margin-bottom:10px}
+.engage{margin-top:18px;padding-top:16px;border-top:1px solid rgba(201,162,39,.35)}
+.engage .titre{font-family:var(--sans)!important;font-size:13px!important;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--bleu)!important;margin-bottom:10px!important}
+.engage .ligne{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px;margin-bottom:8px}
+.engage .btn{margin-top:6px;font-size:15px;padding:14px}
+.engagement{font-family:var(--serif)!important;font-size:19px!important;color:var(--creme)!important;margin-top:14px!important}
+.engagement b{color:var(--or);font-weight:500}
 .ligne-arrivee{font-family:var(--serif);font-size:18px;color:var(--creme)}
 .ligne-arrivee em{color:var(--or)}
 .inscrit{font-size:15px;color:var(--texte-doux);text-align:center;margin-top:14px}
@@ -172,6 +178,12 @@ footer a{font-size:14px;text-decoration:none;color:var(--texte-doux);margin-left
         <label><input type="radio" name="blocage" value="dispersion"> Je fais beaucoup, mais rien n&rsquo;aboutit</label>
       </div>
       <p class="err">Choisis la réponse la plus proche : c&rsquo;est elle qui donne ton repère.</p>
+    </div>
+
+    <div class="champ" id="c-precis" style="display:none">
+      <label class="q" for="precis"><span class="num">4 bis</span><span id="lab-precis">Précise en quelques mots</span></label>
+      <p class="aide">Avec tes mots. Ton repère s&rsquo;appuiera dessus.</p>
+      <textarea id="precis" name="precis" style="min-height:70px"></textarea>
     </div>
 
     <div class="champ">
@@ -275,44 +287,62 @@ footer a{font-size:14px;text-decoration:none;color:var(--texte-doux);margin-left
 
 
 <script type="module">
-import { REP, ANC, TENTE, esc, nettoie, tente, porteChaude } from '/ecoute-reperes.js';
+import { REP, PLUS, ANC, TENTE, esc, nettoie, tente, porteChaude, optionsJours } from '/ecoute-reperes.js';
 {
 const f=document.getElementById('f');
 const res=document.getElementById('resultat');
-let donnees=null;
+const URL_FN='/.netlify/functions/ecoute';
+let donnees=null, envoye=false, minuteur=null;
 
 function sep(){return '<div class="sep"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l1.4 4.6L12 6l-4.6 1.4L6 12l-1.4-4.6L0 6l4.6-1.4z" fill="#C9A227"/></svg><i></i></div>';}
+function corps(d){return JSON.stringify({prenom:d.prenom,email:d.email,accord:d.accord,probleme:d.probleme,changement:d.changement,
+  precis:d.precis,eng:d.eng||'',blocage:d.blocage,duree:d.duree,essais:d.essais,poids:d.poids});}
 
-function envoyerMail(d){
-  return fetch('/.netlify/functions/ecoute',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({prenom:d.prenom,email:d.email,accord:d.accord,probleme:d.probleme,changement:d.changement,
-      blocage:d.blocage,duree:d.duree,essais:d.essais,poids:d.poids})}).then(r=>r.ok).catch(()=>false);
+// Envoi du mail 1, une seule fois : après l'engagement, au départ de la page, ou au bout de 4 minutes.
+function envoyer(d){
+  if(envoye||!d.email)return Promise.resolve(true);
+  envoye=true; clearTimeout(minuteur);
+  return fetch(URL_FN,{method:'POST',headers:{'Content-Type':'application/json'},body:corps(d),keepalive:true})
+    .then(r=>{if(!r.ok)envoye=false;return r.ok;}).catch(()=>{envoye=false;return false;});
 }
+function envoyerAuDepart(){
+  if(envoye||!donnees||!donnees.email)return;
+  envoye=true;
+  try{navigator.sendBeacon(URL_FN,new Blob([corps(donnees)],{type:'application/json'}));}catch(e){envoye=false;}
+}
+// Quitter brièvement l'onglet dans les 90 premières secondes (pour regarder son agenda) n'envoie rien.
+let afficheA=0;
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&afficheA&&Date.now()-afficheA>90000)envoyerAuDepart();});
+window.addEventListener('pagehide',envoyerAuDepart);
 
 function resultat(d){
-  const r=REP[d.blocage], t=tente(d.essais); let h='';
+  const r=REP[d.blocage], P=PLUS[d.blocage], t=tente(d.essais), x=esc(nettoie(d.precis)); let h='';
   h+='<div class="pan centre">'+sep()+'<p class="sur">Ton premier repère</p>';
   h+='<h1>'+(d.prenom?esc(d.prenom)+', voici ton repère.':'Voici ton repère.')+'</h1>';
   h+='<p class="intro" style="margin-bottom:4px">Tu as écrit :</p><p class="citation">'+esc(nettoie(d.probleme))+'</p></div>';
   h+='<div class="pan"><div class="etape">Ce qui bloque</div><p class="nom-repere">'+r.nom+'</p>';
   h+='<div class="bloc"><p class="titre">Ce qui se passe</p><p>'+r.passe+'</p></div>';
   h+='<div class="bloc"><p class="titre">La cause</p><p>'+r.cause+'</p></div>';
-  h+='<div class="bloc"><p class="titre">Ce que tu ne te dis pas</p><p>'+r.dis+'</p></div>';
+  h+='<div class="bloc"><p class="titre">Une hypothèse, à toi de voir</p><p>'+P.dis+' Si ce n&rsquo;est pas ton cas, ignore cette ligne.</p></div>';
   if(d.duree||t){h+='<div class="nuance">'+(d.duree?'<p>'+ANC[d.duree]+'</p>':'')+(t?'<p>'+TENTE[t]+'</p>':'')+'</div>';}
-  h+='<div class="action"><p class="sur">Ton premier repère, cette semaine</p><p>'+r.action+'</p></div>';
+  h+='<div class="action"><p class="sur">Ton premier repère, cette semaine</p><p>'+P.act(x)+'</p>';
+  h+='<div class="engage" id="engage"><p class="titre">Quand le feras-tu ?</p><div class="ligne"><select id="quand" aria-label="Jour">'+optionsJours()+'</select><input type="time" id="heure" value="19:00" aria-label="Heure"></div>';
+  h+='<input type="text" id="ou" placeholder="Où ? Chez moi, au bureau, dans la voiture…" aria-label="Lieu"><button class="btn" type="button" id="engager">Je m&rsquo;engage</button></div>';
+  h+='<p class="engagement" id="engagement" style="display:none"></p></div>';
+  h+='<div class="bloc"><p class="titre">Comment tu sauras que c&rsquo;est fait</p><p>'+P.signe+'</p></div>';
   h+='<div class="bloc"><p class="titre">Ce qui viendra ensuite</p><p>'+r.ensuite+'</p></div>';
   if(nettoie(d.changement)){h+='<p class="ligne-arrivee">Tu as écrit que si c&rsquo;était réglé, <em>'+esc(nettoie(d.changement))+'</em>. C&rsquo;est ça, ta ligne d&rsquo;arrivée.</p>';}
   h+='</div><div class="pan centre">'+sep();
   if(porteChaude(d)){
     h+='<p class="sur">Et maintenant</p><h2>On regarde ton cas ensemble&nbsp;?</h2><p class="intro">Si tu veux aller plus loin que ce premier repère, écris-moi en message privé. Une phrase suffit.</p>';
     h+='<a class="btn" href="https://ig.me/m/le_cartographe22" target="_blank" rel="noopener">M&rsquo;écrire sur Instagram</a>';
-    if(d.email)h+='<p class="inscrit">Ton repère part aussi dans ta boîte mail.</p>';
+    if(d.email)h+='<p class="inscrit">Ton repère part aussi dans ta boîte mail, avec ton engagement.</p>';
   }else if(d.email){
-    h+='<p class="sur">Dans ta boîte mail</p><h2>Ton repère t&rsquo;attend.</h2><p class="intro">Garde-le, tu en auras besoin dans quelques jours.</p>';
+    h+='<p class="sur">Dans ta boîte mail</p><h2>Ton repère arrive.</h2><p class="intro">Il part dans ta boîte mail, avec ton engagement. Garde-le, tu en auras besoin dans quelques jours.</p>';
     if(d.accord)h+='<p class="inscrit">Dans sept jours, je t&rsquo;écris pour savoir où tu en es.</p>';
   }else{
     h+='<p class="sur">Garde ton repère</p><h2>Reçois-le par mail.</h2><p class="intro">Pour le relire quand tu passeras à l&rsquo;action.</p>';
-    h+='<div class="duo" style="margin-top:14px"><input type="email" id="email2" placeholder="Ton adresse mail" autocomplete="email"></div>';
+    h+='<div class="duo" style="margin-top:14px"><input type="email" id="email2" placeholder="Ton adresse mail" autocomplete="email" aria-label="Adresse mail"></div>';
     h+='<button class="btn" type="button" id="recevoir">Recevoir mon repère</button><p class="inscrit" id="etat2"></p>';
   }
   h+='<p class="signe" style="margin-top:18px">Xavier</p></div>';
@@ -320,6 +350,12 @@ function resultat(d){
 }
 
 function marque(id,ok){document.getElementById(id).classList.toggle('invalide',!ok);return ok;}
+
+f.addEventListener('change',e=>{
+  if(e.target.name==='blocage'){const P=PLUS[e.target.value];document.getElementById('lab-precis').textContent=P.q;document.getElementById('precis').placeholder=P.ph;document.getElementById('c-precis').style.display='block';}
+  const c=e.target.closest('.champ');if(c)c.classList.remove('invalide');
+});
+f.addEventListener('input',e=>{const c=e.target.closest('.champ');if(c)c.classList.remove('invalide');});
 
 f.addEventListener('submit',e=>{
   e.preventDefault();
@@ -333,34 +369,47 @@ f.addEventListener('submit',e=>{
   donnees={
     prenom:document.getElementById('prenom').value.trim(),
     probleme:document.getElementById('probleme').value,
+    precis:document.getElementById('precis').value,
     duree:g('duree'), blocage:g('blocage'),
     essais:[...document.querySelectorAll('#essais input:checked')].map(i=>i.value),
     poids:parseInt(g('poids')||'0',10),
     changement:document.getElementById('changement').value,
-    email, accord:!!email&&document.getElementById('accord').checked
+    email, accord:!!email&&document.getElementById('accord').checked, eng:''
   };
-  // Réponses dans Netlify (comme avant), repère affiché sans attendre le réseau.
+  // Réponses dans Netlify tout de suite ; le mail part après l'engagement (au plus tard 4 minutes).
   document.getElementById('deja_fait').value=donnees.essais.join(' ; ');
   document.getElementById('repere_champ').value=REP[donnees.blocage].nom;
   fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).catch(()=>{});
-  if(email)envoyerMail(donnees);
+  if(email)minuteur=setTimeout(()=>envoyer(donnees),240000);
 
   res.innerHTML=resultat(donnees);
+  afficheA=Date.now();
   document.getElementById('formulaire').style.display='none';
   res.style.display='block';
+
+  document.getElementById('engager').addEventListener('click',()=>{
+    const q=document.getElementById('quand').value, hm=document.getElementById('heure').value||'19:00', ou=nettoie(document.getElementById('ou').value);
+    const p=hm.split(':'), heure=parseInt(p[0],10)+' h'+(p[1]&&p[1]!=='00'?' '+p[1]:'');
+    donnees.eng=q+' à '+heure+(ou?', '+ou:'')+' : '+PLUS[donnees.blocage].geste(nettoie(donnees.precis));
+    const el=document.getElementById('engagement');
+    el.innerHTML='C&rsquo;est noté : <b>« '+esc(donnees.eng)+' »</b>.'+(donnees.email?' Je te le rappelle par mail.':'');
+    el.style.display='block';
+    document.getElementById('engage').style.display='none';
+    envoyer(donnees);
+  });
+
   const btn=document.getElementById('recevoir');
   if(btn)btn.addEventListener('click',async()=>{
     const v=document.getElementById('email2').value.trim(), etat=document.getElementById('etat2');
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){etat.textContent='Cette adresse ne semble pas valide.';return;}
     btn.disabled=true; btn.textContent='Envoi en cours';
-    const ok2=await envoyerMail({...donnees,email:v,accord:false});
+    donnees.email=v; donnees.accord=false; envoye=false;
+    const ok2=await envoyer(donnees);
     btn.textContent=ok2?'Envoyé':'Recevoir mon repère'; btn.disabled=ok2;
     etat.textContent=ok2?'Ton repère est parti. Regarde aussi dans tes indésirables.':'L’envoi n’a pas abouti. Réessaie dans un instant.';
   });
   window.scrollTo(0,0);
 });
-f.addEventListener('input',e=>{const c=e.target.closest('.champ');if(c)c.classList.remove('invalide');});
-f.addEventListener('change',e=>{const c=e.target.closest('.champ');if(c)c.classList.remove('invalide');});
 }
 </script>
 </body>

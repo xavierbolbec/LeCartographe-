@@ -1,6 +1,6 @@
 // Je t'écoute : envoie le mail 1 (le repère) et, si la case d'accord est cochée,
 // range la personne dans la liste Brevo « Je t'écoute » pour la relance à sept jours.
-import { REP, nettoie, mail1 } from '../../ecoute-reperes.js';
+import { REP, nettoie, mail1, phraseRappel } from '../../ecoute-reperes.js';
 
 const XAVIER = 'xavier.bolbec@gmail.com';
 const NOM_LISTE = "Je t'écoute";
@@ -56,6 +56,8 @@ export default async (req) => {
     accord: b.accord === true,
     probleme: String(b.probleme).slice(0, 600),
     changement: String(b.changement || '').slice(0, 600),
+    precis: String(b.precis || '').slice(0, 300),
+    eng: String(b.eng || '').slice(0, 400),
     blocage: b.blocage,
     duree: DUREES.includes(b.duree) ? b.duree : '',
     essais: Array.isArray(b.essais) ? b.essais.filter((e) => ESSAIS.includes(e)) : [],
@@ -85,7 +87,7 @@ export default async (req) => {
         attributes: {
           ...(d.prenom ? { PRENOM: d.prenom } : {}),
           ECOUTE_REPERE: r.nom,
-          ECOUTE_RAPPEL: r.rappel,
+          ECOUTE_RAPPEL: phraseRappel(d),
           ECOUTE_RELANCE: r.relance,
           ECOUTE_DATE: new Date().toISOString().slice(0, 10)
         }
