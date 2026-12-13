@@ -2,86 +2,104 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Je vous écoute · Le Cartographe</title>
-<meta name="description" content="Quatre minutes pour dire, avec vos mots, ce que vous aimeriez le plus régler aujourd'hui.">
+<meta name="description" content="Quatre minutes pour dire, avec tes mots, ce que tu aimerais régler. À la fin, ton premier repère.">
 <meta name="robots" content="noindex, follow">
-<meta property="og:title" content="Je vous écoute · Le Cartographe">
-<meta property="og:description" content="Quatre minutes pour dire, avec vos mots, ce que vous aimeriez le plus régler aujourd'hui.">
+<meta property="og:title" content="Je t'écoute · Le Cartographe">
+<meta property="og:description" content="Quatre minutes pour ton premier repère.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Je t'écoute · Le Cartographe</title>
+<style>.choix label{min-height:44px}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --nuit:#0E1B2E; --nuit-2:#0A1524; --nuit-3:#152740;
+  --nuit:#0E1B2E; --nuit-2:#0A1524; --nuit-3:#152740; --pan:#13233A;
   --or:#C9A227; --bleu:#4EC3E8; --creme:#F2E6CE; --texte:#E8E2D4; --texte-doux:#A9B8CA;
   --ligne:rgba(242,230,206,.16);
   --serif:'Lora',Georgia,serif; --sans:'Poppins',-apple-system,BlinkMacSystemFont,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--nuit);color:var(--texte);font-family:var(--sans);font-weight:300;line-height:1.65;min-height:100vh;
+body{background:var(--nuit);color:var(--texte);font-family:var(--sans);font-weight:400;line-height:1.6;min-height:100vh;
   background-image:radial-gradient(ellipse 120% 90% at 50% 30%,var(--nuit-3),var(--nuit) 52%,var(--nuit-2) 100%);background-attachment:fixed}
-.enveloppe{max-width:600px;margin:0 auto;padding:26px 16px calc(56px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:38px}
-.marque{font-family:var(--serif);font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--creme);text-decoration:none}
-.coord{font-size:11px;letter-spacing:.13em;color:var(--or);white-space:nowrap}
-.sur{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--or);margin-bottom:12px}
+
+
+.enveloppe{max-width:600px;margin:0 auto;padding:26px 14px calc(56px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}
+.marque{font-family:var(--serif);font-size:16px;letter-spacing:.16em;text-transform:uppercase;color:var(--creme);text-decoration:none}
+.coord{font-size:13px;letter-spacing:.13em;color:var(--or);white-space:nowrap}
+.sur{font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--or);margin-bottom:12px}
 h1{font-family:var(--serif);font-weight:500;font-size:clamp(30px,8vw,40px);line-height:1.15;color:var(--creme);margin-bottom:16px}
-h2{font-family:var(--serif);font-weight:500;font-size:clamp(22px,5.5vw,27px);line-height:1.25;color:var(--creme);margin-bottom:14px}
-p{font-size:15.5px;margin-bottom:14px}
-.intro{font-family:var(--serif);font-size:16.5px;color:var(--texte);margin-bottom:10px}
-.signe{font-family:var(--serif);font-style:italic;color:var(--or);font-size:15px;margin:6px 0 0}
-.reperes{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:18px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--texte-doux)}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(24px,6vw,29px);line-height:1.25;color:var(--creme);margin-bottom:14px}
+p{font-size:17px;margin-bottom:14px}
+.intro{font-family:var(--serif);font-size:18px;color:var(--texte);margin-bottom:10px}
+.signe{font-family:var(--serif);font-style:italic;color:var(--or);font-size:16px;margin:6px 0 0}
+.reperes{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:18px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--texte-doux)}
 .reperes span::before{content:"✦ ";color:var(--or)}
-.etape{display:flex;align-items:center;gap:12px;font-size:11.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--or);margin:4px 0 22px}
+.etape{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--or);margin:6px 0 20px}
 .etape::after{content:"";flex:1;height:1px;background:rgba(201,162,39,.35)}
-.champ{margin-bottom:30px}
-.num{font-family:var(--serif);color:var(--or);font-size:15px;margin-right:6px}
-label.q,.q{display:block;font-family:var(--serif);font-size:18px;color:var(--creme);margin-bottom:6px;line-height:1.35}
-.oblig{display:inline-block;font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;background:var(--or);color:var(--nuit);border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:middle}
-.aide{font-size:13px;color:var(--texte-doux);margin-bottom:10px}
+.champ{margin-bottom:32px}
+.num{font-family:var(--serif);color:var(--or);font-size:16px;margin-right:6px}
+label.q,.q{display:block;font-family:var(--serif);font-size:19px;color:var(--creme);margin-bottom:6px;line-height:1.35}
+.oblig{display:inline-block;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;background:var(--or);color:var(--nuit);border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+.aide{font-size:15px;color:var(--texte-doux);margin-bottom:10px}
 input[type=text],input[type=email],textarea{width:100%;background:rgba(10,21,36,.6);border:1px solid var(--ligne);border-radius:10px;
-  color:var(--creme);font:inherit;font-size:16px;padding:13px 14px;outline:none;transition:border-color .2s}
-textarea{min-height:110px;resize:vertical}
+  color:var(--creme);font:inherit;font-size:17px;padding:13px 14px;outline:none;transition:border-color .2s}
+textarea{min-height:100px;resize:vertical}
 input:focus,textarea:focus{border-color:var(--or)}
 .choix{display:grid;gap:10px}
 @media(min-width:520px){.choix.deux{grid-template-columns:1fr 1fr}}
-.choix label{display:flex;align-items:center;gap:12px;border:1px solid var(--ligne);border-radius:10px;padding:13px 14px;cursor:pointer;font-size:15px;transition:border-color .2s,background .2s}
+.choix label{display:flex;align-items:center;gap:12px;border:1px solid var(--ligne);border-radius:10px;padding:15px 14px;cursor:pointer;font-size:17px;transition:border-color .2s,background .2s}
 .choix input{accent-color:var(--or);width:18px;height:18px;flex:none}
 .choix label:has(input:checked){border-color:var(--or);background:rgba(201,162,39,.08);color:var(--creme)}
-.precise{margin-top:10px;display:none}
-.precise.ouvert{display:block}
-.echelle{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.echelle{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
 .echelle label{position:relative;cursor:pointer}
 .echelle input{position:absolute;opacity:0;inset:0}
-.echelle span{display:flex;align-items:center;justify-content:center;height:44px;border:1px solid var(--ligne);border-radius:9px;font-size:15px;color:var(--creme);transition:all .15s}
+.echelle span{display:flex;align-items:center;justify-content:center;height:46px;border:1px solid var(--ligne);border-radius:9px;font-size:16px;color:var(--creme);transition:all .15s}
 .echelle input:checked+span{background:var(--or);border-color:var(--or);color:var(--nuit);font-weight:500}
-.echelle input:focus-visible+span{outline:2px solid var(--bleu);outline-offset:2px}
-.bornes{display:flex;justify-content:space-between;font-size:12.5px;color:var(--texte-doux);margin-top:8px}
-.coche{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;margin-top:14px;cursor:pointer}
-.coche input{accent-color:var(--or);width:18px;height:18px;flex:none;margin-top:3px}
-.err{color:#E8A04E;font-size:13.5px;margin-top:8px;display:none}
+.bornes{display:flex;justify-content:space-between;font-size:15px;color:var(--texte-doux);margin-top:8px}
+.coche{display:flex;gap:12px;align-items:flex-start;font-size:16px;margin-top:14px;cursor:pointer}
+.coche input{accent-color:var(--or);width:18px;height:18px;flex:none;margin-top:4px}
+.duo{display:grid;gap:10px}
+.err{color:#E8A04E;font-size:15px;margin-top:8px;display:none}
 .champ.invalide .err{display:block}
-.champ.invalide textarea,.champ.invalide input[type=email]{border-color:#E8A04E}
-button{display:block;width:100%;text-align:center;background:var(--or);color:var(--nuit);border:0;border-radius:12px;
-  font:inherit;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:15px;padding:16px 18px;cursor:pointer;margin-top:8px}
-button:hover{filter:brightness(1.07)}
-button[disabled]{opacity:.6;cursor:wait}
-.mention{font-size:12.5px;color:var(--texte-doux);line-height:1.6;margin-top:18px}
-.mention a{color:var(--texte-doux)}
+.champ.invalide textarea,.champ.invalide input[type=email],.champ.invalide .choix label{border-color:#E8A04E}
+.btn{display:block;width:100%;text-align:center;background:var(--or);color:var(--nuit);border:0;border-radius:12px;text-decoration:none;
+  font:inherit;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:16px;padding:17px 18px;cursor:pointer;margin-top:8px}
+.btn:hover{filter:brightness(1.07)}
+.btn-contour{background:transparent;color:var(--creme);border:1px solid rgba(201,162,39,.55)}
+.mention{font-size:14px;color:var(--texte-doux);line-height:1.6;margin-top:18px}
 .mention strong{color:var(--creme);font-weight:500}
-.echec{display:none;color:#E8A04E;font-size:14px;text-align:center;margin-top:12px}
-.cache{position:absolute;left:-9999px}
-#merci{display:none}
 footer{margin-top:48px;padding-top:24px;border-top:1px solid rgba(242,230,206,.12);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.devise{font-size:12px;letter-spacing:.15em;color:var(--texte-doux)}
-footer a{font-size:12px;text-decoration:none;color:var(--texte-doux);margin-left:14px}
-.pan{background:#13233A;border:1px solid rgba(201,162,39,.28);border-radius:6px;padding:34px 20px 30px;margin:0 -8px 18px}
+.devise{font-size:14px;letter-spacing:.15em;color:var(--texte-doux)}
+footer a{font-size:14px;text-decoration:none;color:var(--texte-doux);margin-left:14px}
+.pan{background:var(--pan);border:1px solid rgba(201,162,39,.28);border-radius:6px;padding:34px 20px 30px;margin:0 -4px 18px}
 .pan.centre{text-align:center}
 .sep{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 18px}
 .sep i{display:block;width:54px;height:1px;background:var(--or)}
 .sep svg{width:12px;height:12px}
+
+/* Résultat */
+#resultat{display:none}
+.citation{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.45;color:var(--creme);margin:4px 0 0}
+.citation::before{content:"« "}.citation::after{content:" »"}
+.nom-repere{font-family:var(--serif);font-weight:500;font-size:clamp(28px,7vw,34px);color:var(--creme);margin:0 0 18px;line-height:1.15}
+.bloc{margin-bottom:22px}
+.bloc .titre{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--bleu);margin-bottom:6px}
+.bloc p{margin-bottom:0}
+.nuance{border-left:2px solid var(--bleu);padding:2px 0 2px 16px;margin:0 0 22px}
+.nuance p{font-family:var(--serif);font-size:18px;color:var(--creme);margin-bottom:10px}
+.nuance p:last-child{margin-bottom:0}
+.action{border:1px solid var(--or);outline:1px solid rgba(78,195,232,.5);outline-offset:4px;border-radius:6px;padding:26px 20px;margin:28px 4px 26px;background:rgba(201,162,39,.06)}
+.action .sur{margin-bottom:10px}
+.action p{font-family:var(--serif);font-size:19px;color:var(--creme);margin:0}
+.action p.sur{font-family:var(--sans);font-size:13px;color:var(--or);margin-bottom:10px}
+.ligne-arrivee{font-family:var(--serif);font-size:18px;color:var(--creme)}
+.ligne-arrivee em{color:var(--or)}
+.inscrit{font-size:15px;color:var(--texte-doux);text-align:center;margin-top:14px}
+
+.cache{position:absolute;left:-9999px}
 </style>
 <link rel="stylesheet" href="/lisibilite.css">
 </head>
@@ -97,12 +115,11 @@ footer a{font-size:12px;text-decoration:none;color:var(--texte-doux);margin-left
   <div class="pan centre">
     <div class="sep"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l1.4 4.6L12 6l-4.6 1.4L6 12l-1.4-4.6L0 6l4.6-1.4z" fill="#C9A227"/></svg><i></i></div>
     <p class="sur">Le Cartographe · Questionnaire</p>
-    <h1>Je vous écoute</h1>
-    <p class="intro">Je construis quelque chose pour aider les gens à débloquer ce qui les freine.</p>
-    <p class="intro">Et je ne veux pas le construire dans mon coin.</p>
-    <p class="intro">Dites-moi, avec vos mots, ce que vous aimeriez le plus régler aujourd&rsquo;hui.</p>
+    <h1>Je t&rsquo;écoute</h1>
+    <p class="intro">Dis-moi, avec tes mots, ce que tu aimerais le plus régler aujourd&rsquo;hui.</p>
+    <p class="intro">En échange, je te donne ton premier repère : ce qui bloque, pourquoi, et une action précise pour cette semaine.</p>
     <p class="signe">Xavier</p>
-    <div class="reperes"><span>Quatre minutes</span><span>Douze questions</span><span>Une seule obligatoire</span></div>
+    <div class="reperes"><span>Quatre minutes</span><span>Repère immédiat</span><span>Deux questions obligatoires</span></div>
   </div>
 
   <div class="pan">
@@ -110,101 +127,96 @@ footer a{font-size:12px;text-decoration:none;color:var(--texte-doux);margin-left
     <input type="hidden" name="form-name" value="je-vous-ecoute">
     <p class="cache"><label>Ne pas remplir <input name="champ-robot" tabindex="-1" autocomplete="off"></label></p>
     <input type="hidden" name="deja_fait" id="deja_fait">
+    <input type="hidden" name="repere" id="repere_champ">
 
-    <div class="etape">Ce qui vous occupe</div>
+    <div class="etape">Ce qui t&rsquo;occupe</div>
+
+    <div class="champ">
+      <p class="q"><span class="num">1</span>Ce que tu veux régler touche surtout&hellip;</p>
+      <div class="choix deux">
+        <label><input type="radio" name="domaine" value="travail"> Mon travail ou ma carrière</label>
+        <label><input type="radio" name="domaine" value="projet"> Un projet ou une activité</label>
+        <label><input type="radio" name="domaine" value="argent"> L&rsquo;argent</label>
+        <label><input type="radio" name="domaine" value="vie"> La direction de ma vie</label>
+        <label><input type="radio" name="domaine" value="decision"> Une décision qui traîne</label>
+        <label><input type="radio" name="domaine" value="autre"> Autre</label>
+      </div>
+    </div>
 
     <div class="champ" id="c-probleme">
-      <label class="q" for="probleme"><span class="num">1</span>Aujourd&rsquo;hui, quel est le plus gros problème que vous aimeriez régler&nbsp;?<span class="oblig">Obligatoire</span></label>
-      <p class="aide">Décrivez-le avec vos mots. Il n&rsquo;y a pas de bonne ou de mauvaise réponse.</p>
-      <textarea id="probleme" name="probleme" required></textarea>
-      <p class="err">Quelques mots suffisent.</p>
+      <label class="q" for="probleme"><span class="num">2</span>Avec tes mots : quel est le plus gros problème que tu aimerais régler aujourd&rsquo;hui&nbsp;?<span class="oblig">Obligatoire</span></label>
+      <p class="aide">Il n&rsquo;y a pas de bonne ou de mauvaise réponse. Quelques mots suffisent.</p>
+      <textarea id="probleme" name="probleme"></textarea>
+      <p class="err">Écris au moins quelques mots : ton repère commence par eux.</p>
     </div>
 
     <div class="champ">
-      <p class="q"><span class="num">2</span>À quel point ce problème vous pèse-t-il aujourd&rsquo;hui&nbsp;?</p>
-      <p class="aide">De 1 (un peu) à 10 (énormément).</p>
+      <p class="q"><span class="num">3</span>Depuis combien de temps ça dure&nbsp;?</p>
+      <div class="choix deux">
+        <label><input type="radio" name="duree" value="m6"> Moins de 6 mois</label>
+        <label><input type="radio" name="duree" value="a1"> De 6 mois à 1 an</label>
+        <label><input type="radio" name="duree" value="a3"> De 1 à 3 ans</label>
+        <label><input type="radio" name="duree" value="p3"> Plus de 3 ans</label>
+      </div>
+    </div>
+
+    <div class="champ" id="c-blocage">
+      <p class="q"><span class="num">4</span>Quand tu penses à ce problème, qu&rsquo;est-ce qui se passe le plus souvent&nbsp;?<span class="oblig">Obligatoire</span></p>
+      <p class="aide">Une seule réponse : celle qui te ressemble le plus.</p>
+      <div class="choix">
+        <label><input type="radio" name="blocage" value="brouillard"> Je n&rsquo;arrive pas à dire clairement ce que je veux</label>
+        <label><input type="radio" name="blocage" value="report"> Je sais quoi faire, mais je repousse</label>
+        <label><input type="radio" name="blocage" value="carrefour"> J&rsquo;hésite entre plusieurs choix</label>
+        <label><input type="radio" name="blocage" value="elan"> Je commence, puis je lâche en route</label>
+        <label><input type="radio" name="blocage" value="feuvert"> J&rsquo;attends d&rsquo;avoir ce qu&rsquo;il faut (argent, temps, compétences)</label>
+        <label><input type="radio" name="blocage" value="dispersion"> Je fais beaucoup, mais rien n&rsquo;aboutit</label>
+      </div>
+      <p class="err">Choisis la réponse la plus proche : c&rsquo;est elle qui donne ton repère.</p>
+    </div>
+
+    <div class="champ">
+      <p class="q"><span class="num">5</span>Qu&rsquo;est-ce que tu as déjà essayé&nbsp;?</p>
+      <p class="aide">Plusieurs réponses possibles.</p>
+      <div class="choix" id="essais">
+        <label><input type="checkbox" value="rien"> Rien pour l&rsquo;instant</label>
+        <label><input type="checkbox" value="entourage"> En parler autour de moi</label>
+        <label><input type="checkbox" value="temps"> Laisser passer le temps</label>
+        <label><input type="checkbox" value="gratuit"> Des contenus gratuits (livres, vidéos)</label>
+        <label><input type="checkbox" value="payant"> Une formation ou un accompagnement payant</label>
+        <label><input type="checkbox" value="autre"> Autre</label>
+      </div>
+    </div>
+
+    <div class="champ">
+      <p class="q"><span class="num">6</span>Aujourd&rsquo;hui, ça pèse combien, de 1 à 10&nbsp;?</p>
       <div class="echelle">
-        <label><input type="radio" name="intensite" value="1"><span>1</span></label>
-        <label><input type="radio" name="intensite" value="2"><span>2</span></label>
-        <label><input type="radio" name="intensite" value="3"><span>3</span></label>
-        <label><input type="radio" name="intensite" value="4"><span>4</span></label>
-        <label><input type="radio" name="intensite" value="5"><span>5</span></label>
-        <label><input type="radio" name="intensite" value="6"><span>6</span></label>
-        <label><input type="radio" name="intensite" value="7"><span>7</span></label>
-        <label><input type="radio" name="intensite" value="8"><span>8</span></label>
-        <label><input type="radio" name="intensite" value="9"><span>9</span></label>
-        <label><input type="radio" name="intensite" value="10"><span>10</span></label>
+        <label><input type="radio" name="poids" value="1"><span>1</span></label><label><input type="radio" name="poids" value="2"><span>2</span></label>
+        <label><input type="radio" name="poids" value="3"><span>3</span></label><label><input type="radio" name="poids" value="4"><span>4</span></label>
+        <label><input type="radio" name="poids" value="5"><span>5</span></label><label><input type="radio" name="poids" value="6"><span>6</span></label>
+        <label><input type="radio" name="poids" value="7"><span>7</span></label><label><input type="radio" name="poids" value="8"><span>8</span></label>
+        <label><input type="radio" name="poids" value="9"><span>9</span></label><label><input type="radio" name="poids" value="10"><span>10</span></label>
       </div>
       <div class="bornes"><span>Un peu</span><span>Énormément</span></div>
     </div>
 
     <div class="champ">
-      <p class="q"><span class="num">3</span>Dans quel domaine se situe ce problème&nbsp;?</p>
-      <div class="choix deux" data-autre="domaine_autre">
-        <label><input type="radio" name="domaine" value="Mon travail ou ma carrière"> Mon travail ou ma carrière</label>
-        <label><input type="radio" name="domaine" value="Un projet ou mon entreprise"> Un projet ou mon entreprise</label>
-        <label><input type="radio" name="domaine" value="L'argent"> L&rsquo;argent</label>
-        <label><input type="radio" name="domaine" value="La direction que prend ma vie"> La direction que prend ma vie</label>
-        <label><input type="radio" name="domaine" value="Ma famille"> Ma famille</label>
-        <label><input type="radio" name="domaine" value="Autre"> Autre</label>
-      </div>
-      <input type="text" class="precise" id="domaine_autre" name="domaine_autre" placeholder="Précisez">
-    </div>
-
-    <div class="champ">
-      <p class="q"><span class="num">4</span>Depuis combien de temps dure-t-il&nbsp;?</p>
-      <div class="choix deux">
-        <label><input type="radio" name="duree" value="Moins de 6 mois"> Moins de 6 mois</label>
-        <label><input type="radio" name="duree" value="De 6 mois à 1 an"> De 6 mois à 1 an</label>
-        <label><input type="radio" name="duree" value="De 1 à 3 ans"> De 1 à 3 ans</label>
-        <label><input type="radio" name="duree" value="Plus de 3 ans"> Plus de 3 ans</label>
-      </div>
-    </div>
-
-    <div class="champ">
-      <label class="q" for="declic"><span class="num">5</span>Qu&rsquo;est-ce qui fait que c&rsquo;est devenu important maintenant&nbsp;?</label>
+      <label class="q" for="declic"><span class="num">7</span>Pourquoi c&rsquo;est devenu important maintenant&nbsp;?</label>
       <textarea id="declic" name="declic"></textarea>
     </div>
 
     <div class="champ">
-      <p class="q"><span class="num">6</span>Qu&rsquo;avez-vous déjà fait pour le régler&nbsp;?</p>
-      <p class="aide">Plusieurs réponses possibles.</p>
-      <div class="choix" id="essais" data-autre="essai_autre">
-        <label><input type="checkbox" value="Rien pour l'instant"> Rien pour l&rsquo;instant</label>
-        <label><input type="checkbox" value="J'en ai parlé autour de moi"> J&rsquo;en ai parlé autour de moi</label>
-        <label><input type="checkbox" value="J'ai attendu que ça passe"> J&rsquo;ai attendu que ça passe</label>
-        <label><input type="checkbox" value="Livres, vidéos, contenus gratuits"> Livres, vidéos, contenus gratuits</label>
-        <label><input type="checkbox" value="Une formation ou un accompagnement payant"> Une formation ou un accompagnement payant</label>
-        <label><input type="checkbox" value="Autre"> Autre</label>
-      </div>
-      <input type="text" class="precise" id="essai_autre" name="essai_autre" placeholder="Précisez">
-
-      <p class="q" style="margin-top:22px;font-size:16.5px">Avez-vous déjà payé pour essayer de le régler&nbsp;?</p>
-      <div class="choix deux" data-autre="paye_quoi" data-declencheur="Oui">
-        <label><input type="radio" name="deja_paye" value="Oui"> Oui</label>
-        <label><input type="radio" name="deja_paye" value="Non"> Non</label>
-      </div>
-      <input type="text" class="precise" id="paye_quoi" name="paye_quoi" placeholder="Si oui, pour quoi ?">
-    </div>
-
-    <div class="champ">
-      <label class="q" for="frein"><span class="num">7</span>Qu&rsquo;est-ce qui vous retient encore d&rsquo;avancer&nbsp;?</label>
-      <textarea id="frein" name="frein"></textarea>
-    </div>
-
-    <div class="champ">
-      <label class="q" for="changement"><span class="num">8</span>Si ce problème était réglé, qu&rsquo;est-ce qui changerait concrètement pour vous&nbsp;?</label>
+      <label class="q" for="changement"><span class="num">8</span>Si c&rsquo;était réglé, qu&rsquo;est-ce qui changerait concrètement pour toi&nbsp;?</label>
       <textarea id="changement" name="changement"></textarea>
     </div>
 
-    <div class="etape">Pour mieux vous comprendre</div>
+    <div class="etape">Pour mieux te comprendre</div>
 
     <div class="champ">
-      <p class="q"><span class="num">9</span>Votre situation</p>
+      <p class="q"><span class="num">9</span>Ta situation</p>
       <div class="choix deux">
         <label><input type="radio" name="situation" value="Salarié"> Salarié</label>
-        <label><input type="radio" name="situation" value="Indépendant ou chef d'entreprise"> Indépendant ou chef d&rsquo;entreprise</label>
-        <label><input type="radio" name="situation" value="En recherche d'emploi"> En recherche d&rsquo;emploi</label>
+        <label><input type="radio" name="situation" value="Indépendant"> Indépendant ou chef d&rsquo;entreprise</label>
+        <label><input type="radio" name="situation" value="Recherche"> En recherche d&rsquo;emploi</label>
         <label><input type="radio" name="situation" value="Étudiant"> Étudiant</label>
         <label><input type="radio" name="situation" value="Retraité"> Retraité</label>
         <label><input type="radio" name="situation" value="Autre"> Autre</label>
@@ -212,53 +224,47 @@ footer a{font-size:12px;text-decoration:none;color:var(--texte-doux);margin-left
     </div>
 
     <div class="champ">
-      <p class="q"><span class="num">10</span>Votre tranche d&rsquo;âge</p>
+      <p class="q"><span class="num">10</span>Ta tranche d&rsquo;âge</p>
       <div class="choix deux">
-        <label><input type="radio" name="age" value="18 à 24 ans"> 18 à 24 ans</label>
-        <label><input type="radio" name="age" value="25 à 34 ans"> 25 à 34 ans</label>
-        <label><input type="radio" name="age" value="35 à 44 ans"> 35 à 44 ans</label>
-        <label><input type="radio" name="age" value="45 à 54 ans"> 45 à 54 ans</label>
-        <label><input type="radio" name="age" value="55 ans et plus"> 55 ans et plus</label>
+        <label><input type="radio" name="age" value="18"> 18 à 24 ans</label>
+        <label><input type="radio" name="age" value="25"> 25 à 34 ans</label>
+        <label><input type="radio" name="age" value="35"> 35 à 44 ans</label>
+        <label><input type="radio" name="age" value="45"> 45 à 54 ans</label>
+        <label><input type="radio" name="age" value="55"> 55 ans et plus</label>
       </div>
     </div>
 
     <div class="champ">
-      <p class="q"><span class="num">11</span>Où vivez-vous&nbsp;?</p>
+      <p class="q"><span class="num">11</span>Où tu vis</p>
       <div class="choix deux">
-        <label><input type="radio" name="lieu" value="Guadeloupe"> Guadeloupe</label>
-        <label><input type="radio" name="lieu" value="Martinique ou Guyane"> Martinique ou Guyane</label>
-        <label><input type="radio" name="lieu" value="France hexagonale"> France hexagonale</label>
-        <label><input type="radio" name="lieu" value="Autre pays"> Autre pays</label>
+        <label><input type="radio" name="lieu" value="gp"> Guadeloupe</label>
+        <label><input type="radio" name="lieu" value="mq"> Martinique ou Guyane</label>
+        <label><input type="radio" name="lieu" value="fr"> France hexagonale</label>
+        <label><input type="radio" name="lieu" value="ailleurs"> Autre pays</label>
       </div>
     </div>
 
-    <div class="etape">Pour rester informé</div>
+    <div class="etape">Pour recevoir ton repère</div>
 
     <div class="champ" id="c-email">
-      <label class="q" for="email"><span class="num">12</span>Souhaitez-vous recevoir les messages du Cartographe&nbsp;?</label>
-      <p class="aide">Facultatif. La case n&rsquo;est pas cochée par défaut.</p>
-      <input type="email" id="email" name="email" autocomplete="email" placeholder="Votre adresse email">
-      <label class="coche"><input type="checkbox" id="accord" name="accord_messages" value="Oui"> <span>J&rsquo;accepte de recevoir les messages du Cartographe par email.</span></label>
-      <p class="err" id="err-email">Indiquez une adresse valide, ou cochez la case si vous souhaitez recevoir les messages.</p>
+      <p class="q"><span class="num">12</span>Ton prénom et ton mail, si tu veux recevoir ton repère par mail</p>
+      <p class="aide">Facultatif. Ton repère s&rsquo;affiche à l&rsquo;écran dans tous les cas.</p>
+      <div class="duo">
+        <input type="text" id="prenom" name="prenom" placeholder="Ton prénom" autocomplete="given-name">
+        <input type="email" id="email" name="email" placeholder="Ton adresse mail" autocomplete="email">
+      </div>
+      <label class="coche"><input type="checkbox" id="accord" name="accord_messages" value="Oui"> <span>J&rsquo;accepte de recevoir d&rsquo;autres messages du Cartographe par mail.</span></label>
+      <p class="err">Cette adresse ne semble pas valide.</p>
     </div>
 
-    <button type="submit" id="envoyer">Envoyer mes réponses</button>
-    <p class="echec" id="echec">L&rsquo;envoi n&rsquo;a pas abouti. Vérifiez votre connexion et réessayez.</p>
+    <button type="submit" class="btn">Voir mon repère</button>
 
-    <p class="mention"><strong>Vos réponses restent entre nous.</strong> Ce questionnaire est mené par Xavier Bolbec, Le Cartographe. Vos réponses servent uniquement à comprendre vos besoins, et sont conservées six mois puis supprimées. Votre adresse, si vous la laissez, sert uniquement à vous envoyer les messages du Cartographe, jusqu&rsquo;à votre désinscription ; chaque message comporte un lien pour vous désinscrire. Vous pouvez demander à tout moment l&rsquo;accès à vos réponses ou leur suppression à <a href="mailto:xavier.bolbec@gmail.com">xavier.bolbec@gmail.com</a>. Questionnaire réservé aux personnes majeures. <a href="/confidentialite">Confidentialité</a></p>
+    <p class="mention"><strong>Tes réponses restent entre nous.</strong> Ce questionnaire est mené par Xavier Bolbec, Le Cartographe. Tes réponses servent à te donner ton repère et à comprendre tes besoins. Elles sont conservées six mois puis supprimées. Ton adresse, si tu la laisses, sert à t&rsquo;envoyer ton repère, et d&rsquo;autres messages seulement si tu as coché la case. Chaque message comporte un lien de désinscription. Tu peux demander à tout moment l&rsquo;accès à tes réponses ou leur suppression à xavier.bolbec@gmail.com. Questionnaire réservé aux personnes majeures. <a href="/confidentialite" style="color:var(--texte-doux)">Confidentialité</a></p>
   </form>
   </div>
 </section>
 
-<section id="merci">
-  <div class="pan centre">
-    <div class="sep"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l1.4 4.6L12 6l-4.6 1.4L6 12l-1.4-4.6L0 6l4.6-1.4z" fill="#C9A227"/></svg><i></i></div>
-    <p class="sur">C&rsquo;est envoyé</p>
-    <h2>Merci.</h2>
-    <p class="intro">Vos mots comptent plus que vous ne le pensez.</p>
-    <p class="intro" style="margin-bottom:0">Ils m&rsquo;aident à construire ce qui vous sera vraiment utile.</p>
-  </div>
-</section>
+<section id="resultat"></section>
 
 <footer>
   <div class="devise">Respire · Écoute · Agis</div>
@@ -266,43 +272,96 @@ footer a{font-size:12px;text-decoration:none;color:var(--texte-doux);margin-left
 </footer>
 
 </div>
-<script>
-(function(){
-  var f=document.getElementById('f');
-  /* champs « Précisez » qui s'ouvrent selon le choix */
-  f.querySelectorAll('[data-autre]').forEach(function(g){
-    var champ=document.getElementById(g.getAttribute('data-autre'));
-    var decl=g.getAttribute('data-declencheur')||'Autre';
-    g.addEventListener('change',function(){
-      var on=!!g.querySelector('input[value="'+decl+'"]:checked');
-      champ.classList.toggle('ouvert',on); if(!on) champ.value='';
-    });
+
+
+<script type="module">
+import { REP, ANC, TENTE, esc, nettoie, tente, porteChaude } from '/ecoute-reperes.js';
+{
+const f=document.getElementById('f');
+const res=document.getElementById('resultat');
+let donnees=null;
+
+function sep(){return '<div class="sep"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l1.4 4.6L12 6l-4.6 1.4L6 12l-1.4-4.6L0 6l4.6-1.4z" fill="#C9A227"/></svg><i></i></div>';}
+
+function envoyerMail(d){
+  return fetch('/.netlify/functions/ecoute',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({prenom:d.prenom,email:d.email,accord:d.accord,probleme:d.probleme,changement:d.changement,
+      blocage:d.blocage,duree:d.duree,essais:d.essais,poids:d.poids})}).then(r=>r.ok).catch(()=>false);
+}
+
+function resultat(d){
+  const r=REP[d.blocage], t=tente(d.essais); let h='';
+  h+='<div class="pan centre">'+sep()+'<p class="sur">Ton premier repère</p>';
+  h+='<h1>'+(d.prenom?esc(d.prenom)+', voici ton repère.':'Voici ton repère.')+'</h1>';
+  h+='<p class="intro" style="margin-bottom:4px">Tu as écrit :</p><p class="citation">'+esc(nettoie(d.probleme))+'</p></div>';
+  h+='<div class="pan"><div class="etape">Ce qui bloque</div><p class="nom-repere">'+r.nom+'</p>';
+  h+='<div class="bloc"><p class="titre">Ce qui se passe</p><p>'+r.passe+'</p></div>';
+  h+='<div class="bloc"><p class="titre">La cause</p><p>'+r.cause+'</p></div>';
+  h+='<div class="bloc"><p class="titre">Ce que tu ne te dis pas</p><p>'+r.dis+'</p></div>';
+  if(d.duree||t){h+='<div class="nuance">'+(d.duree?'<p>'+ANC[d.duree]+'</p>':'')+(t?'<p>'+TENTE[t]+'</p>':'')+'</div>';}
+  h+='<div class="action"><p class="sur">Ton premier repère, cette semaine</p><p>'+r.action+'</p></div>';
+  h+='<div class="bloc"><p class="titre">Ce qui viendra ensuite</p><p>'+r.ensuite+'</p></div>';
+  if(nettoie(d.changement)){h+='<p class="ligne-arrivee">Tu as écrit que si c&rsquo;était réglé, <em>'+esc(nettoie(d.changement))+'</em>. C&rsquo;est ça, ta ligne d&rsquo;arrivée.</p>';}
+  h+='</div><div class="pan centre">'+sep();
+  if(porteChaude(d)){
+    h+='<p class="sur">Et maintenant</p><h2>On regarde ton cas ensemble&nbsp;?</h2><p class="intro">Si tu veux aller plus loin que ce premier repère, écris-moi en message privé. Une phrase suffit.</p>';
+    h+='<a class="btn" href="https://ig.me/m/le_cartographe22" target="_blank" rel="noopener">M&rsquo;écrire sur Instagram</a>';
+    if(d.email)h+='<p class="inscrit">Ton repère part aussi dans ta boîte mail.</p>';
+  }else if(d.email){
+    h+='<p class="sur">Dans ta boîte mail</p><h2>Ton repère t&rsquo;attend.</h2><p class="intro">Garde-le, tu en auras besoin dans quelques jours.</p>';
+    if(d.accord)h+='<p class="inscrit">Dans sept jours, je t&rsquo;écris pour savoir où tu en es.</p>';
+  }else{
+    h+='<p class="sur">Garde ton repère</p><h2>Reçois-le par mail.</h2><p class="intro">Pour le relire quand tu passeras à l&rsquo;action.</p>';
+    h+='<div class="duo" style="margin-top:14px"><input type="email" id="email2" placeholder="Ton adresse mail" autocomplete="email"></div>';
+    h+='<button class="btn" type="button" id="recevoir">Recevoir mon repère</button><p class="inscrit" id="etat2"></p>';
+  }
+  h+='<p class="signe" style="margin-top:18px">Xavier</p></div>';
+  return h;
+}
+
+function marque(id,ok){document.getElementById(id).classList.toggle('invalide',!ok);return ok;}
+
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const g=n=>{const x=f.querySelector('input[name="'+n+'"]:checked');return x?x.value:'';};
+  const email=document.getElementById('email').value.trim();
+  let ok=true;
+  ok=marque('c-probleme',document.getElementById('probleme').value.trim().length>1)&&ok;
+  ok=marque('c-blocage',!!g('blocage'))&&ok;
+  ok=marque('c-email',!email||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))&&ok;
+  if(!ok){const p=f.querySelector('.invalide');if(p)p.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  donnees={
+    prenom:document.getElementById('prenom').value.trim(),
+    probleme:document.getElementById('probleme').value,
+    duree:g('duree'), blocage:g('blocage'),
+    essais:[...document.querySelectorAll('#essais input:checked')].map(i=>i.value),
+    poids:parseInt(g('poids')||'0',10),
+    changement:document.getElementById('changement').value,
+    email, accord:!!email&&document.getElementById('accord').checked
+  };
+  // Réponses dans Netlify (comme avant), repère affiché sans attendre le réseau.
+  document.getElementById('deja_fait').value=donnees.essais.join(' ; ');
+  document.getElementById('repere_champ').value=REP[donnees.blocage].nom;
+  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).catch(()=>{});
+  if(email)envoyerMail(donnees);
+
+  res.innerHTML=resultat(donnees);
+  document.getElementById('formulaire').style.display='none';
+  res.style.display='block';
+  const btn=document.getElementById('recevoir');
+  if(btn)btn.addEventListener('click',async()=>{
+    const v=document.getElementById('email2').value.trim(), etat=document.getElementById('etat2');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){etat.textContent='Cette adresse ne semble pas valide.';return;}
+    btn.disabled=true; btn.textContent='Envoi en cours';
+    const ok2=await envoyerMail({...donnees,email:v,accord:false});
+    btn.textContent=ok2?'Envoyé':'Recevoir mon repère'; btn.disabled=ok2;
+    etat.textContent=ok2?'Ton repère est parti. Regarde aussi dans tes indésirables.':'L’envoi n’a pas abouti. Réessaie dans un instant.';
   });
-  function marque(id,ok){document.getElementById(id).classList.toggle('invalide',!ok);return ok;}
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var email=f.email.value.trim(), accord=document.getElementById('accord').checked;
-    var ok=true;
-    ok=marque('c-probleme',f.probleme.value.trim().length>1)&&ok;
-    var emailOk = (!email && !accord) || (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
-    ok=marque('c-email',emailOk)&&ok;
-    if(!ok){var p=f.querySelector('.invalide');if(p)p.scrollIntoView({behavior:'smooth',block:'center'});return;}
-    var coches=[].map.call(document.querySelectorAll('#essais input:checked'),function(i){return i.value;});
-    document.getElementById('deja_fait').value=coches.join(' ; ');
-    var b=document.getElementById('envoyer'); b.disabled=true; b.textContent='Envoi en cours';
-    document.getElementById('echec').style.display='none';
-    var data=new URLSearchParams(new FormData(f)).toString();
-    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data})
-      .then(function(r){ if(!r.ok) throw new Error(r.status);
-        document.getElementById('formulaire').style.display='none';
-        document.getElementById('merci').style.display='block';
-        window.scrollTo({top:0,behavior:'smooth'}); })
-      .catch(function(){ b.disabled=false; b.textContent='Envoyer mes réponses';
-        document.getElementById('echec').style.display='block'; });
-  });
-  f.addEventListener('input',function(e){var c=e.target.closest('.champ');if(c)c.classList.remove('invalide');});
-  f.addEventListener('change',function(e){var c=e.target.closest('.champ');if(c)c.classList.remove('invalide');});
-})();
+  window.scrollTo(0,0);
+});
+f.addEventListener('input',e=>{const c=e.target.closest('.champ');if(c)c.classList.remove('invalide');});
+f.addEventListener('change',e=>{const c=e.target.closest('.champ');if(c)c.classList.remove('invalide');});
+}
 </script>
 </body>
 </html>
