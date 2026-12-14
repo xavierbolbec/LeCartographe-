@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parle-moi de ton projet | Le Cartographe</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lora@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lora@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/600.css">
+<style>
+  :root { --navy:#0E1B2E; --gold:#C9A227; --blue:#4EC3E8; --cream:#F2E6CE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--navy); color:var(--cream); font-family:'Poppins',sans-serif; font-weight:300; font-size:16px; line-height:1.6; }
+  .wrap { max-width:640px; margin:0 auto; padding:32px 18px 64px; }
+  .panel { border:1.5px solid var(--gold); padding:6px; }
+  .inner { border:1px solid var(--blue); padding:32px 22px; }
+  header { text-align:center; margin-bottom:28px; }
+  .brand { font-weight:600; letter-spacing:.3em; font-size:12px; text-transform:uppercase; color:var(--gold); }
+  h1 { font-family:'Lora',serif; font-weight:600; font-size:30px; line-height:1.2; margin:14px 0 10px; }
+  .intro { font-size:15px; opacity:.9; margin:0 auto; max-width:460px; }
+  .star { color:var(--gold); text-align:center; margin:22px 0; letter-spacing:.6em; }
+  fieldset { border:0; padding:0; margin:0 0 30px; }
+  legend { font-family:'Lora',serif; font-weight:600; font-size:20px; color:var(--gold); margin-bottom:14px; padding:0; }
+  .q { margin-bottom:22px; }
+  .q > label:not(.opt), .q > .label { display:block; font-weight:500; margin-bottom:8px; }
+  .num { color:var(--gold); font-weight:600; margin-right:6px; }
+  .hint { display:block; font-size:13px; opacity:.7; font-weight:300; margin-top:2px; }
+  input[type=text], input[type=email], input[type=tel], input[type=date], textarea {
+    width:100%; background:rgba(242,230,206,.06); border:1px solid rgba(242,230,206,.35); color:var(--cream);
+    font:inherit; padding:12px 14px; border-radius:0; outline:none; }
+  input:focus, textarea:focus { border-color:var(--blue); }
+  input[type=date] { color-scheme:dark; }
+  textarea { min-height:96px; resize:vertical; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .row2 + .row2 { margin-top:12px; }
+  .opt { display:flex; align-items:flex-start; gap:10px; padding:11px 14px; border:1px solid rgba(242,230,206,.25); margin-bottom:8px; cursor:pointer; }
+  .opt input { accent-color:var(--gold); margin-top:5px; }
+  .opt:has(input:checked) { border-color:var(--gold); background:rgba(201,162,39,.1); }
+  button { width:100%; background:var(--gold); color:var(--navy); border:0; font:inherit; font-weight:600; font-size:17px; padding:16px; cursor:pointer; letter-spacing:.02em; }
+  button:disabled { opacity:.6; cursor:wait; }
+  .after { text-align:center; font-size:13px; opacity:.75; margin-top:12px; }
+  .err { color:#F2B8B5; font-size:14px; margin-top:6px; display:none; }
+  .hidden { display:none; }
+  footer { text-align:center; font-size:12px; letter-spacing:.18em; opacity:.6; margin-top:26px; text-transform:uppercase; }
+  @media (max-width:480px) { .row2 { grid-template-columns:1fr; } h1 { font-size:26px; } .inner { padding:26px 16px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="panel"><div class="inner">
+  <header>
+   <div class="brand">Le Cartographe</div>
+   <h1>Parle-moi de ton projet</h1>
+   <p class="intro">Quelques minutes pour me dire où tu en es. Ensuite, tu choisis le moment de notre appel de reconnaissance, offert et sans engagement.</p>
+  </header>
+
+  <form name="candidature" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="form">
+   <input type="hidden" name="form-name" value="candidature">
+   <p class="hidden"><label>Ne pas remplir <input name="bot-field"></label></p>
+
+   <fieldset>
+    <legend>Toi</legend>
+    <div class="q">
+     <span class="label"><span class="num">1.</span>Tes coordonnées</span>
+     <div class="row2">
+      <input type="text" name="prenom" placeholder="Prénom" required autocomplete="given-name">
+      <input type="text" name="nom" placeholder="Nom" required autocomplete="family-name">
+     </div>
+     <div class="row2">
+      <input type="email" name="email" placeholder="Email" required autocomplete="email">
+      <input type="tel" name="whatsapp" placeholder="Numéro WhatsApp" required autocomplete="tel">
+     </div>
+    </div>
+    <div class="q">
+     <span class="label"><span class="num">2.</span>Ton âge</span>
+     <label class="opt"><input type="checkbox" name="majeur" value="Oui" required>J'ai 18 ans ou plus</label>
+    </div>
+   </fieldset>
+
+   <div class="star">✦ ✦ ✦</div>
+
+   <fieldset>
+    <legend>Ton projet</legend>
+    <div class="q">
+     <label for="projet"><span class="num">3.</span>Ton projet en quelques phrases</label>
+     <textarea id="projet" name="projet" required></textarea>
+    </div>
+    <div class="q">
+     <span class="label"><span class="num">4.</span>Il en est où ?</span>
+     <label class="opt"><input type="radio" name="avancement" value="Une idée" required>Ce n'est qu'une idée</label>
+     <label class="opt"><input type="radio" name="avancement" value="Commencé, rien de lancé">J'ai commencé, mais rien n'est lancé</label>
+     <label class="opt"><input type="radio" name="avancement" value="Lancé, ne décolle pas">Il est lancé, mais il ne décolle pas</label>
+    </div>
+    <div class="q">
+     <label for="duree"><span class="num">5.</span>Depuis combien de temps tu y penses ?</label>
+     <input type="text" id="duree" name="depuis" required>
+    </div>
+    <div class="q">
+     <label for="frein"><span class="num">6.</span>Qu'est-ce qui t'a empêché de le lancer jusqu'ici ?</label>
+     <textarea id="frein" name="frein" required></textarea>
+    </div>
+    <div class="q">
+     <label for="trente"><span class="num">7.</span>Qu'est-ce que tu voudrais avoir obtenu dans 30 jours ?</label>
+     <textarea id="trente" name="objectif_30_jours" required></textarea>
+    </div>
+   </fieldset>
+
+   <div class="star">✦ ✦ ✦</div>
+
+   <fieldset>
+    <legend>Tes moyens</legend>
+    <div class="q">
+     <span class="label"><span class="num">8.</span>Combien d'heures par semaine peux-tu y consacrer ?</span>
+     <label class="opt"><input type="radio" name="heures" value="Moins de 2 h" required>Moins de 2 h</label>
+     <label class="opt"><input type="radio" name="heures" value="2 à 5 h">2 à 5 h</label>
+     <label class="opt"><input type="radio" name="heures" value="5 à 10 h">5 à 10 h</label>
+     <label class="opt"><input type="radio" name="heures" value="Plus de 10 h">Plus de 10 h</label>
+    </div>
+    <div class="q">
+     <span class="label"><span class="num">9.</span>Es-tu prêt à investir dans un accompagnement personnalisé dans les prochaines semaines ?</span>
+     <label class="opt"><input type="radio" name="investir" value="Oui" required>Oui</label>
+     <label class="opt"><input type="radio" name="investir" value="Oui, si le format convient">Oui, si le format me convient</label>
+     <label class="opt"><input type="radio" name="investir" value="Pas pour l'instant">Pas pour l'instant</label>
+    </div>
+   </fieldset>
+
+   <div class="star">✦ ✦ ✦</div>
+
+   <fieldset>
+    <legend>Pour finir</legend>
+    <div class="q">
+     <label for="source"><span class="num">10.</span>Comment as-tu connu Le Cartographe ?</label>
+     <input type="text" id="source" name="source" required>
+    </div>
+   </fieldset>
+
+   <button type="submit" id="btn">Je choisis mon créneau</button>
+   <p class="after">Tu arrives ensuite sur l'agenda pour réserver ton appel de 30 minutes.</p>
+  </form>
+ </div></div>
+ <footer>Le Cartographe · 16°15′N 61°35′W</footer>
+</div>
+
+<script>
+const CALENDLY = 'https://calendly.com/xavier-bolbec/30min';
+const form = document.getElementById('form');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const data = new FormData(form);
+  const btn = document.getElementById('btn'); btn.disabled = true; btn.textContent = 'Envoi en cours…';
+  try {
+    await fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(data).toString() });
+  } catch (err) {}
+  const p = new URLSearchParams({ name: (data.get('prenom') + ' ' + data.get('nom')).trim(), email: data.get('email') });
+  window.location.href = CALENDLY + '?' + p.toString();
+});
+</script>
+</body>
+</html>
