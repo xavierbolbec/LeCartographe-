@@ -1,5 +1,12 @@
-/releve   /   200
-/releve/  /   200
-
-/escale       /candidature   301!
-/escale.html  /candidature   301!
+/accompagnement     /   301!
+/accompagnement/*   /   301!
+/releve             /   301!
+/releve/            /   301!
+/escale             /candidature   301!
+/escale.html        /candidature   301!
+/profil             /   301!
+/profil/*           /   301!
+/questionnaire      /   301!
+/questionnaire.html /   301!
+/merci              /   301!
+/merci.html         /   301!

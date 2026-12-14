@@ -334,8 +334,9 @@ function resultat(d){
   if(nettoie(d.changement)){h+='<p class="ligne-arrivee">Tu as écrit que si c&rsquo;était réglé, <em>'+esc(nettoie(d.changement))+'</em>. C&rsquo;est ça, ta ligne d&rsquo;arrivée.</p>';}
   h+='</div><div class="pan centre">'+sep();
   if(porteChaude(d)){
-    h+='<p class="sur">Et maintenant</p><h2>On regarde ton cas ensemble&nbsp;?</h2><p class="intro">Si tu veux aller plus loin que ce premier repère, écris-moi en message privé. Une phrase suffit.</p>';
-    h+='<a class="btn" href="https://ig.me/m/le_cartographe22" target="_blank" rel="noopener">M&rsquo;écrire sur Instagram</a>';
+    const q=new URLSearchParams({prenom:d.prenom||'',email:d.email||''}).toString();
+    h+='<p class="sur">Et maintenant</p><h2>On regarde ton cas ensemble&nbsp;?</h2><p class="intro">Si tu veux aller plus loin que ce premier repère, parlons-en. Un appel de 30 minutes, offert et sans engagement, pour faire le point sur ton projet.</p>';
+    h+='<a class="btn" href="/candidature?'+q+'">Je réserve mon appel</a>';
     if(d.email)h+='<p class="inscrit">Ton repère part aussi dans ta boîte mail, avec ton engagement.</p>';
   }else if(d.email){
     h+='<p class="sur">Dans ta boîte mail</p><h2>Ton repère arrive.</h2><p class="intro">Il part dans ta boîte mail, avec ton engagement. Garde-le, tu en auras besoin dans quelques jours.</p>';
@@ -344,6 +345,11 @@ function resultat(d){
     h+='<p class="sur">Garde ton repère</p><h2>Reçois-le par mail.</h2><p class="intro">Pour le relire quand tu passeras à l&rsquo;action.</p>';
     h+='<div class="duo" style="margin-top:14px"><input type="email" id="email2" placeholder="Ton adresse mail" autocomplete="email" aria-label="Adresse mail"></div>';
     h+='<button class="btn" type="button" id="recevoir">Recevoir mon repère</button><p class="inscrit" id="etat2"></p>';
+  }
+  if(!porteChaude(d)){
+    const q2=new URLSearchParams({prenom:d.prenom||'',email:d.email||''}).toString();
+    h+='</div><div class="pan centre">'+sep()+'<p class="sur">Et maintenant</p><h2>On regarde ton cas ensemble&nbsp;?</h2><p class="intro">Si tu veux aller plus loin que ce premier repère, parlons-en. Un appel de 30 minutes, offert et sans engagement, pour faire le point sur ton projet.</p>';
+    h+='<a class="btn" href="/candidature?'+q2+'">Je réserve mon appel</a>';
   }
   h+='<p class="signe" style="margin-top:18px">Xavier</p></div>';
   return h;
