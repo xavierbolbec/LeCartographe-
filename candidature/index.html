@@ -146,6 +146,9 @@
 <script>
 const CALENDLY = 'https://calendly.com/xavier-bolbec/30min';
 const form = document.getElementById('form');
+const qs = new URLSearchParams(location.search);
+if (qs.get('prenom')) form.prenom.value = qs.get('prenom');
+if (qs.get('email')) form.email.value = qs.get('email');
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const data = new FormData(form);

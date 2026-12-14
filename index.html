@@ -528,7 +528,7 @@ footer{margin-top:auto;padding-top:34px;display:flex;justify-content:space-betwe
         <p class="t">S&rsquo;il engage plusieurs années, ou si un écrit seul ne suffira pas, commençons par une Escale&nbsp;: 30 minutes ensemble pour poser votre situation et choisir la formule qui vous convient.</p>
         <p class="t">Avec La Cartographie, vous repartez aussi avec&nbsp;:</p>
         <div class="reps" style="text-align:left"><div class="rep"><svg viewBox="0 0 10 10"><path d="M5 0l5 5-5 5-5-5z" fill="#C9A227"/></svg><div><b>Les forces en présence</b><small>Ce qui tire dans des sens opposés en vous, et pourquoi vous faites deux pas en avant, un pas en arrière.</small></div></div><div class="rep"><svg viewBox="0 0 10 10"><path d="M5 0l5 5-5 5-5-5z" fill="#C9A227"/></svg><div><b>Votre façon de décider</b><small>Le signal auquel vous fier, pour arrêter de trancher contre vous-même.</small></div></div></div>
-        <a class="btn-contour" id="lien-calendly" href="/escale">Je réserve mon appel de 30 minutes</a>
+        <a class="btn-contour" id="lien-calendly" href="/candidature">Je réserve mon appel de 30 minutes</a>
         <p class="conditions" style="margin-top:10px">Offert, sans engagement</p>
       </div>
       <p class="marque-fin">Le Cartographe</p>
@@ -876,10 +876,7 @@ document.getElementById('btn-final').addEventListener('click', async ()=>{
   document.getElementById('lien-stripe').href = 'https://buy.stripe.com/28EeVd0j47Sj1iIbkgb7y00?prefilled_email='+encodeURIComponent(R.email);
   document.querySelectorAll('.lien-stripe-2').forEach(a=>{a.href=document.getElementById('lien-stripe').href;});
   document.getElementById('f-titre').textContent = 'Le Relevé de '+R.prenom;
-  document.getElementById('lien-calendly').href = '/escale?'+new URLSearchParams({
-    prenom:R.prenom, email:R.email, profil:por.nom, cause:(QUESTIONS.cause[1][R.cause]||''),
-    duree:(QUESTIONS.duree[1][R.duree]||''), revenu:(QUESTIONS.revenu[1][R.revenu]||''), projet:(R.phrase||'')
-  }).toString();
+  document.getElementById('lien-calendly').href = '/candidature?'+new URLSearchParams({prenom:R.prenom, email:R.email}).toString();
   document.getElementById('f-projet').textContent = R.phrase ? '« '+R.phrase+' »' : (flou ? 'Le projet qui n\u2019a pas encore de nom' : 'Votre projet, '+por.au);
 
   aller(0);
