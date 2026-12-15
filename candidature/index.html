@@ -45,6 +45,8 @@
   .hidden { display:none; }
   footer { text-align:center; font-size:12px; letter-spacing:.18em; opacity:.6; margin-top:26px; text-transform:uppercase; }
   @media (max-width:480px) { .row2 { grid-template-columns:1fr; } h1 { font-size:26px; } .inner { padding:26px 16px; } }
+  .msg p { margin:0 0 16px; }
+  .msg a.btn { display:block; text-align:center; background:var(--gold); color:var(--navy); font-weight:600; font-size:17px; padding:16px; text-decoration:none; margin-top:24px; }
 </style>
 </head>
 <body>
@@ -56,6 +58,14 @@
    <p class="intro">Quelques minutes pour me dire où tu en es. Ensuite, tu choisis le moment de notre appel de reconnaissance, offert et sans engagement.</p>
   </header>
 
+  <div id="pas" class="msg hidden">
+   <header>
+    <div class="brand">Le Cartographe</div>
+    <h1>Merci, j'ai bien reçu ton projet</h1>
+   </header>
+   <p>D'après ce que tu m'as dit, ce n'est pas encore le bon moment pour un accompagnement de 30 jours. Il demande du temps chaque semaine et un vrai engagement de ta part, et je préfère te le dire franchement plutôt que de te faire perdre un appel.</p>
+   <p>Je garde ce que tu m'as écrit. Le jour où ce sera le bon moment pour toi, reviens sur cette page et on en parle.</p>
+  </div>
   <form name="candidature" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="form">
    <input type="hidden" name="form-name" value="candidature">
    <p class="hidden"><label>Ne pas remplir <input name="bot-field"></label></p>
@@ -156,6 +166,13 @@ form.addEventListener('submit', async (e) => {
   try {
     await fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(data).toString() });
   } catch (err) {}
+  if (data.get('heures') === 'Moins de 2 h' || data.get('investir') === "Pas pour l'instant") {
+    form.classList.add('hidden');
+    document.querySelector('.inner > header').classList.add('hidden');
+    document.getElementById('pas').classList.remove('hidden');
+    window.scrollTo(0, 0);
+    return;
+  }
   const p = new URLSearchParams({ name: (data.get('prenom') + ' ' + data.get('nom')).trim(), email: data.get('email') });
   window.location.href = CALENDLY + '?' + p.toString();
 });
