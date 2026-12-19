@@ -134,6 +134,7 @@ footer a{font-size:14px;text-decoration:none;color:var(--texte-doux);margin-left
     <p class="cache"><label>Ne pas remplir <input name="champ-robot" tabindex="-1" autocomplete="off"></label></p>
     <input type="hidden" name="deja_fait" id="deja_fait">
     <input type="hidden" name="repere" id="repere_champ">
+    <input type="hidden" name="source" id="source_champ">
 
     <div class="etape">Ce qui t&rsquo;occupe</div>
 
@@ -259,14 +260,14 @@ footer a{font-size:14px;text-decoration:none;color:var(--texte-doux);margin-left
     <div class="etape">Pour recevoir ton repère</div>
 
     <div class="champ" id="c-email">
-      <p class="q"><span class="num">12</span>Ton prénom et ton mail, si tu veux recevoir ton repère par mail</p>
-      <p class="aide">Facultatif. Ton repère s&rsquo;affiche à l&rsquo;écran dans tous les cas.</p>
+      <p class="q" id="q-email"><span class="num">12</span>Ton prénom et ton mail, si tu veux recevoir ton repère par mail</p>
+      <p class="aide" id="aide-email">Facultatif. Ton repère s&rsquo;affiche à l&rsquo;écran dans tous les cas.</p>
       <div class="duo">
         <input type="text" id="prenom" name="prenom" placeholder="Ton prénom" autocomplete="given-name">
         <input type="email" id="email" name="email" placeholder="Ton adresse mail" autocomplete="email">
       </div>
       <label class="coche"><input type="checkbox" id="accord" name="accord_messages" value="Oui"> <span>J&rsquo;accepte de recevoir d&rsquo;autres messages du Cartographe par mail.</span></label>
-      <p class="err">Cette adresse ne semble pas valide.</p>
+      <p class="err" id="err-email">Cette adresse ne semble pas valide.</p>
     </div>
 
     <button type="submit" class="btn">Voir mon repère</button>
@@ -293,6 +294,16 @@ const f=document.getElementById('f');
 const res=document.getElementById('resultat');
 const URL_FN='/.netlify/functions/ecoute';
 let donnees=null, envoye=false, minuteur=null;
+// Provenance (ex. ?src=2027 pour le tirage au sort), enregistrée avec les réponses dans Netlify.
+const SOURCE=(new URLSearchParams(location.search).get('src')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20);
+document.getElementById('source_champ').value=SOURCE;
+// Tirage au sort : le mail devient obligatoire, c'est par mail que les gagnants sont prévenus.
+const TIRAGE=SOURCE==='2027';
+if(TIRAGE){
+  document.getElementById('q-email').innerHTML='<span class="num">12</span>Ton prénom et ton mail';
+  document.getElementById('aide-email').innerHTML='Obligatoire pour participer au tirage au sort : c&rsquo;est par mail que je préviens les gagnants. Tu reçois aussi ton repère.';
+  document.getElementById('email').required=true;
+}
 
 function sep(){return '<div class="sep"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l1.4 4.6L12 6l-4.6 1.4L6 12l-1.4-4.6L0 6l4.6-1.4z" fill="#C9A227"/></svg><i></i></div>';}
 function corps(d){return JSON.stringify({prenom:d.prenom,email:d.email,accord:d.accord,probleme:d.probleme,changement:d.changement,
@@ -319,7 +330,9 @@ function resultat(d){
   const r=REP[d.blocage], P=PLUS[d.blocage], t=tente(d.essais), x=esc(nettoie(d.precis)); let h='';
   h+='<div class="pan centre">'+sep()+'<p class="sur">Ton premier repère</p>';
   h+='<h1>'+(d.prenom?esc(d.prenom)+', voici ton repère.':'Voici ton repère.')+'</h1>';
-  h+='<p class="intro" style="margin-bottom:4px">Tu as écrit :</p><p class="citation">'+esc(nettoie(d.probleme))+'</p></div>';
+  h+='<p class="intro" style="margin-bottom:4px">Tu as écrit :</p><p class="citation">'+esc(nettoie(d.probleme))+'</p>';
+  if(TIRAGE)h+='<p class="inscrit">🎁 Ta participation au tirage au sort est enregistrée. Les gagnants seront prévenus par mail après le 5 janvier.</p>';
+  h+='</div>';
   h+='<div class="pan"><div class="etape">Ce qui bloque</div><p class="nom-repere">'+r.nom+'</p>';
   h+='<div class="bloc"><p class="titre">Ce qui se passe</p><p>'+r.passe+'</p></div>';
   h+='<div class="bloc"><p class="titre">La cause</p><p>'+r.cause+'</p></div>';
@@ -370,7 +383,9 @@ f.addEventListener('submit',e=>{
   let ok=true;
   ok=marque('c-probleme',document.getElementById('probleme').value.trim().length>1)&&ok;
   ok=marque('c-blocage',!!g('blocage'))&&ok;
-  ok=marque('c-email',!email||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))&&ok;
+  if(TIRAGE)document.getElementById('err-email').textContent=email?'Cette adresse ne semble pas valide.':'Ton mail est obligatoire pour participer au tirage au sort.';
+  const mailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  ok=marque('c-email',TIRAGE?(!!email&&mailOk):(!email||mailOk))&&ok;
   if(!ok){const p=f.querySelector('.invalide');if(p)p.scrollIntoView({behavior:'smooth',block:'center'});return;}
   donnees={
     prenom:document.getElementById('prenom').value.trim(),
