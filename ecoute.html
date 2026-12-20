@@ -62,6 +62,14 @@ input:focus,textarea:focus{border-color:var(--or)}
 .coche{display:flex;gap:12px;align-items:flex-start;font-size:16px;margin-top:14px;cursor:pointer}
 .coche input{accent-color:var(--or);width:18px;height:18px;flex:none;margin-top:4px}
 .duo{display:grid;gap:10px}
+#partie2{display:none}
+.sans-mail{display:block;width:100%;background:none;border:0;color:var(--texte-doux);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-top:16px;padding:6px}
+.retour{background:none;border:0;color:var(--texte-doux);font:inherit;font-size:14px;cursor:pointer;padding:0;margin-bottom:14px}
+.tirage{display:none;border:1px solid rgba(201,162,39,.55);background:rgba(201,162,39,.07);border-radius:10px;padding:16px 16px 14px;margin:0 0 26px}
+.tirage .t{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--or);margin-bottom:6px}
+.tirage p{font-size:15.5px;color:var(--texte);margin:0}
+.tirage .coche{margin-top:12px;color:var(--creme)}
+.tirage .petit{font-size:13.5px;color:var(--texte-doux);margin-top:10px}
 .err{color:#E8A04E;font-size:15px;margin-top:8px;display:none}
 .champ.invalide .err{display:block}
 .champ.invalide textarea,.champ.invalide input[type=email],.champ.invalide .choix label{border-color:#E8A04E}
@@ -135,7 +143,9 @@ footer a{font-size:14px;text-decoration:none;color:var(--texte-doux);margin-left
     <input type="hidden" name="deja_fait" id="deja_fait">
     <input type="hidden" name="repere" id="repere_champ">
     <input type="hidden" name="source" id="source_champ">
+    <input type="hidden" name="tirage" id="tirage_champ">
 
+    <div id="partie1">
     <div class="etape">Ce qui t&rsquo;occupe</div>
 
     <div class="champ">
@@ -257,11 +267,23 @@ footer a{font-size:14px;text-decoration:none;color:var(--texte-doux);margin-left
       </div>
     </div>
 
-    <div class="etape">Pour recevoir ton repère</div>
+    <button type="button" class="btn" id="continuer">Voir mon repère</button>
+    </div>
+
+    <div id="partie2">
+    <button type="button" class="retour" id="retour">‹ Revenir à mes réponses</button>
+    <div class="etape">Ton repère est prêt</div>
+
+    <div class="tirage" id="bloc-tirage">
+      <p class="t">🎁 Tirage au sort 2027</p>
+      <p>En ce moment, 3&nbsp;personnes gagnent la carte complète de qui elles sont, avec les premiers pas et la structure pour lancer leur vrai projet. Tirage le 5&nbsp;janvier.</p>
+      <label class="coche"><input type="checkbox" id="participe"> <span>Je participe au tirage au sort.</span></label>
+      <p class="petit">Gratuit, réservé aux personnes majeures, jusqu&rsquo;au 4&nbsp;janvier inclus. Les gagnants sont prévenus par mail. <a href="/tirage" target="_blank" rel="noopener" style="color:var(--texte-doux)">Règlement</a></p>
+    </div>
 
     <div class="champ" id="c-email">
-      <p class="q" id="q-email"><span class="num">12</span>Ton prénom et ton mail, si tu veux recevoir ton repère par mail</p>
-      <p class="aide" id="aide-email">Facultatif. Ton repère s&rsquo;affiche à l&rsquo;écran dans tous les cas.</p>
+      <p class="q" id="q-email">Où je t&rsquo;envoie ton repère&nbsp;?</p>
+      <p class="aide" id="aide-email">Il s&rsquo;affiche tout de suite, et il part dans ta boîte mail pour que tu puisses le relire le jour où tu passes à l&rsquo;action.</p>
       <div class="duo">
         <input type="text" id="prenom" name="prenom" placeholder="Ton prénom" autocomplete="given-name">
         <input type="email" id="email" name="email" placeholder="Ton adresse mail" autocomplete="email">
@@ -270,9 +292,11 @@ footer a{font-size:14px;text-decoration:none;color:var(--texte-doux);margin-left
       <p class="err" id="err-email">Cette adresse ne semble pas valide.</p>
     </div>
 
-    <button type="submit" class="btn">Voir mon repère</button>
+    <button type="submit" class="btn">Recevoir mon repère</button>
+    <button type="button" class="sans-mail" id="sans-mail">Voir mon repère sans le recevoir par mail</button>
 
     <p class="mention"><strong>Tes réponses restent entre nous.</strong> Ce questionnaire est mené par Xavier Bolbec, Le Cartographe. Tes réponses servent à te donner ton repère et à comprendre tes besoins. Elles sont conservées six mois puis supprimées. Ton adresse, si tu la laisses, sert à t&rsquo;envoyer ton repère, et d&rsquo;autres messages seulement si tu as coché la case. Chaque message comporte un lien de désinscription. Tu peux demander à tout moment l&rsquo;accès à tes réponses ou leur suppression à xavier.bolbec@gmail.com. Questionnaire réservé aux personnes majeures. <a href="/confidentialite" style="color:var(--texte-doux)">Confidentialité</a></p>
+    </div>
   </form>
   </div>
 </section>
@@ -297,13 +321,25 @@ let donnees=null, envoye=false, minuteur=null;
 // Provenance (ex. ?src=2027 pour le tirage au sort), enregistrée avec les réponses dans Netlify.
 const SOURCE=(new URLSearchParams(location.search).get('src')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20);
 document.getElementById('source_champ').value=SOURCE;
-// Tirage au sort : le mail devient obligatoire, c'est par mail que les gagnants sont prévenus.
-const TIRAGE=SOURCE==='2027';
-if(TIRAGE){
-  document.getElementById('q-email').innerHTML='<span class="num">12</span>Ton prénom et ton mail';
-  document.getElementById('aide-email').innerHTML='Obligatoire pour participer au tirage au sort : c&rsquo;est par mail que je préviens les gagnants. Tu reçois aussi ton repère.';
-  document.getElementById('email').required=true;
+// Tirage au sort 2027 : la case s'affiche pour tout le monde du 21 décembre 2026 au 4 janvier 2027 inclus (heure de Guadeloupe),
+// quelle que soit la provenance. C'est la case cochée qui fait la participation ; le mail devient alors obligatoire.
+const TIRAGE_DEBUT=Date.UTC(2026,11,21,4,0), TIRAGE_FIN=Date.UTC(2027,0,5,4,0);
+const TIRAGE_OUVERT=(Date.now()>=TIRAGE_DEBUT&&Date.now()<TIRAGE_FIN)||new URLSearchParams(location.search).get('apercu')==='tirage';
+const caseTirage=document.getElementById('participe');
+const TEXTES_MAIL={q:document.getElementById('q-email').innerHTML,aide:document.getElementById('aide-email').innerHTML};
+function majTirage(){
+  const on=TIRAGE_OUVERT&&caseTirage.checked;
+  document.getElementById('aide-email').innerHTML=on?'Ton mail est obligatoire pour le tirage au sort : c&rsquo;est par mail que je préviens les gagnants. Tu reçois aussi ton repère.':TEXTES_MAIL.aide;
+  document.getElementById('email').required=on;
+  document.getElementById('sans-mail').style.display=on?'none':'block';
 }
+if(TIRAGE_OUVERT){
+  document.getElementById('bloc-tirage').style.display='block';
+  if(SOURCE==='2027')caseTirage.checked=true; // la personne a commenté 2027 pour participer
+  caseTirage.addEventListener('change',majTirage);
+  majTirage();
+}
+let TIRAGE=false;
 
 function sep(){return '<div class="sep"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l1.4 4.6L12 6l-4.6 1.4L6 12l-1.4-4.6L0 6l4.6-1.4z" fill="#C9A227"/></svg><i></i></div>';}
 function corps(d){return JSON.stringify({prenom:d.prenom,email:d.email,accord:d.accord,probleme:d.probleme,changement:d.changement,
@@ -370,6 +406,32 @@ function resultat(d){
 
 function marque(id,ok){document.getElementById(id).classList.toggle('invalide',!ok);return ok;}
 
+// Deux temps : les questions, puis l'écran du mail juste avant le repère.
+let sansMail=false;
+const vaA=id=>{const el=document.getElementById(id);el.scrollIntoView({behavior:'smooth',block:'start'});};
+function partie1Ok(){
+  const g=n=>!!f.querySelector('input[name="'+n+'"]:checked');
+  let ok=marque('c-probleme',document.getElementById('probleme').value.trim().length>1);
+  ok=marque('c-blocage',g('blocage'))&&ok;
+  if(!ok){const p=f.querySelector('.invalide');if(p)p.scrollIntoView({behavior:'smooth',block:'center'});}
+  return ok;
+}
+document.getElementById('continuer').addEventListener('click',()=>{
+  if(!partie1Ok())return;
+  document.getElementById('partie1').style.display='none';
+  document.getElementById('partie2').style.display='block';
+  vaA('f');
+});
+document.getElementById('retour').addEventListener('click',()=>{
+  document.getElementById('partie2').style.display='none';
+  document.getElementById('partie1').style.display='block';
+  vaA('f');
+});
+document.getElementById('sans-mail').addEventListener('click',()=>{
+  sansMail=true; document.getElementById('email').value='';
+  f.requestSubmit(); sansMail=false;
+});
+
 f.addEventListener('change',e=>{
   if(e.target.name==='blocage'){const P=PLUS[e.target.value];document.getElementById('lab-precis').textContent=P.q;document.getElementById('precis').placeholder=P.ph;document.getElementById('c-precis').style.display='block';}
   const c=e.target.closest('.champ');if(c)c.classList.remove('invalide');
@@ -380,12 +442,13 @@ f.addEventListener('submit',e=>{
   e.preventDefault();
   const g=n=>{const x=f.querySelector('input[name="'+n+'"]:checked');return x?x.value:'';};
   const email=document.getElementById('email').value.trim();
+  TIRAGE=TIRAGE_OUVERT&&caseTirage.checked;
   let ok=true;
   ok=marque('c-probleme',document.getElementById('probleme').value.trim().length>1)&&ok;
   ok=marque('c-blocage',!!g('blocage'))&&ok;
-  if(TIRAGE)document.getElementById('err-email').textContent=email?'Cette adresse ne semble pas valide.':'Ton mail est obligatoire pour participer au tirage au sort.';
+  document.getElementById('err-email').textContent=email?'Cette adresse ne semble pas valide.':(TIRAGE?'Ton mail est obligatoire pour participer au tirage au sort.':'Indique ton mail, ou choisis de voir ton repère sans le recevoir.');
   const mailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  ok=marque('c-email',TIRAGE?(!!email&&mailOk):(!email||mailOk))&&ok;
+  ok=marque('c-email',sansMail?true:(!!email&&mailOk))&&ok;
   if(!ok){const p=f.querySelector('.invalide');if(p)p.scrollIntoView({behavior:'smooth',block:'center'});return;}
   donnees={
     prenom:document.getElementById('prenom').value.trim(),
@@ -399,6 +462,7 @@ f.addEventListener('submit',e=>{
   };
   // Réponses dans Netlify tout de suite ; le mail part après l'engagement (au plus tard 4 minutes).
   document.getElementById('deja_fait').value=donnees.essais.join(' ; ');
+  document.getElementById('tirage_champ').value=TIRAGE?'Oui':'';
   document.getElementById('repere_champ').value=REP[donnees.blocage].nom;
   fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).catch(()=>{});
   if(email)minuteur=setTimeout(()=>envoyer(donnees),240000);
