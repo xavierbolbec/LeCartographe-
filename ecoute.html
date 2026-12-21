@@ -253,9 +253,9 @@ footer a{font-size:14px;text-decoration:none;color:var(--texte-doux);margin-left
 
     <div class="tirage" id="bloc-tirage">
       <p class="t">🎁 Tirage au sort 2027</p>
-      <p>En ce moment, 3&nbsp;personnes gagnent la carte complète de qui elles sont, avec les premiers pas et la structure pour lancer leur vrai projet. Tirage le 5&nbsp;janvier.</p>
+      <p>En ce moment, 3&nbsp;personnes gagnent la carte complète de qui elles sont, avec les premiers pas et la structure pour lancer leur vrai projet. Tirage le 6&nbsp;janvier.</p>
       <label class="coche"><input type="checkbox" id="participe"> <span>Je participe au tirage au sort.</span></label>
-      <p class="petit">Gratuit, réservé aux personnes majeures, jusqu&rsquo;au 4&nbsp;janvier inclus. Les gagnants sont prévenus par mail. <a href="/tirage" target="_blank" rel="noopener" style="color:var(--texte-doux)">Règlement</a></p>
+      <p class="petit">Gratuit, réservé aux personnes majeures, jusqu&rsquo;au 5&nbsp;janvier inclus. Les gagnants sont prévenus par mail. <a href="/tirage" target="_blank" rel="noopener" style="color:var(--texte-doux)">Règlement</a></p>
     </div>
 
     <div class="champ" id="c-email">
@@ -305,9 +305,9 @@ let donnees=null, envoye=false, minuteur=null;
 // Provenance (ex. ?src=2027 pour le tirage au sort), enregistrée avec les réponses dans Netlify.
 const SOURCE=(new URLSearchParams(location.search).get('src')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20);
 document.getElementById('source_champ').value=SOURCE;
-// Tirage au sort 2027 : la case s'affiche pour tout le monde du 21 décembre 2026 au 4 janvier 2027 inclus (heure de Guadeloupe),
+// Tirage au sort 2027 : la case s'affiche pour tout le monde du 21 décembre 2026 au 5 janvier 2027 inclus (heure de Guadeloupe),
 // quelle que soit la provenance. C'est la case cochée qui fait la participation ; le mail devient alors obligatoire.
-const TIRAGE_DEBUT=Date.UTC(2026,11,21,4,0), TIRAGE_FIN=Date.UTC(2027,0,5,4,0);
+const TIRAGE_DEBUT=Date.UTC(2026,11,21,4,0), TIRAGE_FIN=Date.UTC(2027,0,6,4,0);
 const TIRAGE_OUVERT=(Date.now()>=TIRAGE_DEBUT&&Date.now()<TIRAGE_FIN)||new URLSearchParams(location.search).get('apercu')==='tirage';
 const caseTirage=document.getElementById('participe');
 const TEXTES_MAIL={q:document.getElementById('q-email').innerHTML,aide:document.getElementById('aide-email').innerHTML};
