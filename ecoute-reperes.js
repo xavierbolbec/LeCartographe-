@@ -151,7 +151,7 @@ function mail1(d){
   var r=REP[d.blocage], t=tente(d.essais), c="";
   c+=etoile();
   c+='<div style="text-align:center">'+sur('Ton premier repère')+'<div style="'+F_SERIF+'font-weight:500;font-size:27px;line-height:1.2;color:#F2E6CE;padding-bottom:14px;">'+(d.prenom?esc(d.prenom)+',':'Bonjour,')+'</div></div>';
-  c+=para("Tu as pris quatre minutes pour me parler de ton projet. Voici ton repère. Garde ce mail, tu en auras besoin dans quelques jours.");
+  c+=para("Tu as pris deux minutes pour me parler de ton projet. Voici ton repère. Garde ce mail, tu en auras besoin dans quelques jours.");
   c+='<div style="'+F_SANS+'font-size:15px;color:#A9B8CA;padding:22px 0 4px;">Ton projet :</div>';
   c+='<div style="'+F_SERIF+'font-style:italic;font-size:20px;line-height:1.5;color:#F2E6CE;">« '+esc(nettoie(d.probleme))+' »</div>';
   c+='<div style="border-top:1px solid rgba(201,162,39,.4);margin:26px 0 20px;font-size:0;line-height:0;">&nbsp;</div>';
