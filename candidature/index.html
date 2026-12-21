@@ -47,6 +47,19 @@
   @media (max-width:480px) { .row2 { grid-template-columns:1fr; } h1 { font-size:26px; } .inner { padding:26px 16px; } }
   .msg p { margin:0 0 16px; }
   .msg a.btn { display:block; text-align:center; background:var(--gold); color:var(--navy); font-weight:600; font-size:17px; padding:16px; text-decoration:none; margin-top:24px; }
+  .ecran{display:none}.ecran.actif{display:block}
+  h2.q{font-family:'Lora',serif;font-weight:600;font-size:22px;line-height:1.3;margin:0 0 10px;outline:none}
+  .ecran .hint{font-size:14.5px;opacity:.85;margin:0 0 16px}
+  .prog{display:flex;align-items:center;gap:12px;margin-bottom:22px}.barre{flex:1;height:4px;background:rgba(242,230,206,.15)}.barre i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+  #compte{font-size:13px;opacity:.85;white-space:nowrap}
+  .ecran button{margin-top:16px}.suite.auto{display:none}.suite.auto.vu{display:block}
+  .opt{padding:14px}.opt input{width:18px;height:18px;flex:none;margin-top:4px}
+  .champ{display:block;font-weight:500;font-size:15px;margin-bottom:16px}.champ input{margin-top:6px;font-weight:300;font-size:16px}.champ small{display:block;font-weight:300;font-size:13.5px;opacity:.8;margin-top:4px}
+  #retour{background:none;color:var(--cream);opacity:.8;font-weight:300;font-size:15px;width:auto;padding:12px 0;margin-top:10px}
+  .repris{font-size:14.5px;border-left:2px solid var(--blue);padding-left:12px;margin:0 0 20px}
+  .repris.hidden,#retour.hidden{display:none}
+  .err.on{display:block}.after a,.msg a{color:var(--blue)}.msg h1{text-align:center;outline:none}
+  button:focus-visible,a:focus-visible,.opt:focus-within{outline:3px solid var(--blue);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -55,99 +68,113 @@
   <header>
    <div class="brand">Le Cartographe</div>
    <h1>Parle-moi de ton projet</h1>
-   <p class="intro">Quelques minutes pour me dire où tu en es. Ensuite, tu choisis le moment de notre appel de reconnaissance, offert et sans engagement.</p>
+   <p class="intro">10 questions pour me dire où tu en es. Ensuite, tu choisis le moment de notre appel&nbsp;: 30 minutes en visio, offertes et sans engagement.</p>
   </header>
 
   <div id="pas" class="msg hidden">
-   <header>
-    <div class="brand">Le Cartographe</div>
-    <h1>Merci, j'ai bien reçu ton projet</h1>
-   </header>
-   <p>D'après ce que tu m'as dit, ce n'est pas encore le bon moment pour un accompagnement de 30 jours. Il demande du temps chaque semaine et un vrai engagement de ta part, et je préfère te le dire franchement plutôt que de te faire perdre un appel.</p>
-   <p>Je garde ce que tu m'as écrit. Le jour où ce sera le bon moment pour toi, reviens sur cette page et on en parle.</p>
+   <h1 tabindex="-1">Merci, j&rsquo;ai bien reçu ton projet</h1>
+   <p id="pas-texte"></p>
+   <p>Je garde ce que tu m&rsquo;as écrit. Le jour où ce sera le bon moment, reviens sur cette page et on en parle.</p>
+   <p id="pas-lien">En attendant, tu peux déjà avancer&nbsp;: <a href="/ecoute">découvre en 2 minutes ce qui te bloque</a>.</p>
   </div>
-  <form name="candidature" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="form">
+  <form name="candidature" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="form" novalidate>
    <input type="hidden" name="form-name" value="candidature">
-   <p class="hidden"><label>Ne pas remplir <input name="bot-field"></label></p>
+   <p class="hidden"><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+   <div class="prog"><div class="barre" aria-hidden="true"><i id="barre"></i></div><span id="compte" aria-live="polite"></span></div>
+   <p class="repris hidden" id="repris">J&rsquo;ai repris ce que tu m&rsquo;as dit dans «&nbsp;Je t&rsquo;écoute&nbsp;». Vérifie, modifie si besoin, et continue.</p>
+   <section class="ecran" id="e1">
+    <h2 class="q" id="l-e1" tabindex="-1">Ton projet, en quelques phrases&nbsp;?</h2>
+    <p class="hint">Je n&rsquo;accompagne pas les projets de santé, de relations amoureuses ou de métier réglementé.</p>
+    <textarea name="projet" aria-labelledby="l-e1" placeholder="Ce que je veux lancer, c&rsquo;est…"></textarea>
+    <p class="err" role="alert"></p>
+    <button type="button" class="suite">Continuer</button>
+   </section>
+   <section class="ecran" id="e2" data-auto="avancement">
+    <h2 class="q" id="l-e2" tabindex="-1">Il en est où&nbsp;?</h2>
 
-   <fieldset>
-    <legend>Toi</legend>
-    <div class="q">
-     <span class="label"><span class="num">1.</span>Tes coordonnées</span>
-     <div class="row2">
-      <input type="text" name="prenom" placeholder="Prénom" required autocomplete="given-name">
-      <input type="text" name="nom" placeholder="Nom" required autocomplete="family-name">
-     </div>
-     <div class="row2">
-      <input type="email" name="email" placeholder="Email" required autocomplete="email">
-      <input type="tel" name="whatsapp" placeholder="Numéro WhatsApp" required autocomplete="tel">
-     </div>
-    </div>
-    <div class="q">
-     <span class="label"><span class="num">2.</span>Ton âge</span>
-     <label class="opt"><input type="checkbox" name="majeur" value="Oui" required>J'ai 18 ans ou plus</label>
-    </div>
-   </fieldset>
-
-   <div class="star">✦ ✦ ✦</div>
-
-   <fieldset>
-    <legend>Ton projet</legend>
-    <div class="q">
-     <label for="projet"><span class="num">3.</span>Ton projet en quelques phrases</label>
-     <textarea id="projet" name="projet" required></textarea>
-    </div>
-    <div class="q">
-     <span class="label"><span class="num">4.</span>Il en est où ?</span>
-     <label class="opt"><input type="radio" name="avancement" value="Une idée" required>Ce n'est qu'une idée</label>
-     <label class="opt"><input type="radio" name="avancement" value="Commencé, rien de lancé">J'ai commencé, mais rien n'est lancé</label>
+    <div role="radiogroup" aria-labelledby="l-e2">
+     <label class="opt"><input type="radio" name="avancement" value="Une idée">Ce n&rsquo;est qu&rsquo;une idée</label>
+     <label class="opt"><input type="radio" name="avancement" value="Commencé, rien de lancé">J&rsquo;ai commencé, mais rien n&rsquo;est lancé</label>
      <label class="opt"><input type="radio" name="avancement" value="Lancé, ne décolle pas">Il est lancé, mais il ne décolle pas</label>
+     <label class="opt"><input type="radio" name="avancement" value="Plusieurs idées">J&rsquo;ai plusieurs idées, je n&rsquo;ai pas choisi</label>
     </div>
-    <div class="q">
-     <label for="duree"><span class="num">5.</span>Depuis combien de temps tu y penses ?</label>
-     <input type="text" id="duree" name="depuis" required>
-    </div>
-    <div class="q">
-     <label for="frein"><span class="num">6.</span>Qu'est-ce qui t'a empêché de le lancer jusqu'ici ?</label>
-     <textarea id="frein" name="frein" required></textarea>
-    </div>
-    <div class="q">
-     <label for="trente"><span class="num">7.</span>Qu'est-ce que tu voudrais avoir obtenu dans 30 jours ?</label>
-     <textarea id="trente" name="objectif_30_jours" required></textarea>
-    </div>
-   </fieldset>
+    <p class="err" role="alert"></p>
+    <button type="button" class="suite auto">Continuer</button>
+   </section>
+   <section class="ecran" id="e3" data-auto="depuis">
+    <h2 class="q" id="l-e3" tabindex="-1">Depuis combien de temps tu y penses&nbsp;?</h2>
 
-   <div class="star">✦ ✦ ✦</div>
-
-   <fieldset>
-    <legend>Tes moyens</legend>
-    <div class="q">
-     <span class="label"><span class="num">8.</span>Combien d'heures par semaine peux-tu y consacrer ?</span>
-     <label class="opt"><input type="radio" name="heures" value="Moins de 2 h" required>Moins de 2 h</label>
-     <label class="opt"><input type="radio" name="heures" value="2 à 5 h">2 à 5 h</label>
-     <label class="opt"><input type="radio" name="heures" value="5 à 10 h">5 à 10 h</label>
-     <label class="opt"><input type="radio" name="heures" value="Plus de 10 h">Plus de 10 h</label>
+    <div role="radiogroup" aria-labelledby="l-e3">
+     <label class="opt"><input type="radio" name="depuis" value="Moins de 6 mois">Moins de 6 mois</label>
+     <label class="opt"><input type="radio" name="depuis" value="De 6 mois à 1 an">De 6 mois à 1 an</label>
+     <label class="opt"><input type="radio" name="depuis" value="De 1 à 3 ans">De 1 à 3 ans</label>
+     <label class="opt"><input type="radio" name="depuis" value="Plus de 3 ans">Plus de 3 ans</label>
     </div>
-    <div class="q">
-     <span class="label"><span class="num">9.</span>Es-tu prêt à investir dans un accompagnement personnalisé dans les prochaines semaines ?</span>
-     <label class="opt"><input type="radio" name="investir" value="Oui" required>Oui</label>
+    <p class="err" role="alert"></p>
+    <button type="button" class="suite auto">Continuer</button>
+   </section>
+   <section class="ecran" id="e4">
+    <h2 class="q" id="l-e4" tabindex="-1">Qu&rsquo;est-ce qui fait qu&rsquo;il n&rsquo;est pas encore lancé&nbsp;?</h2>
+    <p class="hint">Pense à la dernière fois que tu as voulu avancer dessus. Qu&rsquo;est-ce qui s&rsquo;est passé&nbsp;?</p>
+    <textarea name="frein" aria-labelledby="l-e4" placeholder=""></textarea>
+    <p class="err" role="alert"></p>
+    <button type="button" class="suite">Continuer</button>
+   </section>
+   <section class="ecran" id="e5">
+    <h2 class="q" id="l-e5" tabindex="-1">Dans 30 jours, qu&rsquo;est-ce que tu aimerais avoir obtenu&nbsp;?</h2>
+    <p class="hint">Quelque chose de concret, que tu pourrais montrer.</p>
+    <textarea name="objectif_30_jours" aria-labelledby="l-e5" placeholder="Mes premières commandes, mon site en ligne…"></textarea>
+    <p class="err" role="alert"></p>
+    <button type="button" class="suite">Continuer</button>
+   </section>
+   <section class="ecran" id="e6" data-auto="heures">
+    <h2 class="q" id="l-e6" tabindex="-1">Combien de temps peux-tu y consacrer chaque semaine&nbsp;?</h2>
+    <p class="hint">Le temps réel, pas celui que tu aimerais avoir.</p>
+    <div role="radiogroup" aria-labelledby="l-e6">
+     <label class="opt"><input type="radio" name="heures" value="Moins de 2 h">Moins de 2 heures</label>
+     <label class="opt"><input type="radio" name="heures" value="2 à 5 h">De 2 à 5 heures</label>
+     <label class="opt"><input type="radio" name="heures" value="5 à 10 h">De 5 à 10 heures</label>
+     <label class="opt"><input type="radio" name="heures" value="Plus de 10 h">Plus de 10 heures</label>
+    </div>
+    <p class="err" role="alert"></p>
+    <button type="button" class="suite auto">Continuer</button>
+   </section>
+   <section class="ecran" id="e7" data-auto="investir">
+    <h2 class="q" id="l-e7" tabindex="-1">Si je peux t&rsquo;aider, veux-tu te faire accompagner dans les prochaines semaines&nbsp;?</h2>
+    <p class="hint">L&rsquo;appel est offert. L&rsquo;accompagnement, lui, est payant&nbsp;: tu reçois son prix par écrit après l&rsquo;appel, et tu décides ensuite.</p>
+    <div role="radiogroup" aria-labelledby="l-e7">
+     <label class="opt"><input type="radio" name="investir" value="Oui">Oui</label>
      <label class="opt"><input type="radio" name="investir" value="Oui, si le format convient">Oui, si le format me convient</label>
-     <label class="opt"><input type="radio" name="investir" value="Pas pour l'instant">Pas pour l'instant</label>
+     <label class="opt"><input type="radio" name="investir" value="Pas pour l'instant">Pas pour l&rsquo;instant</label>
     </div>
-   </fieldset>
+    <p class="err" role="alert"></p>
+    <button type="button" class="suite auto">Continuer</button>
+   </section>
+   <section class="ecran" id="e8" data-auto="source">
+    <h2 class="q" id="l-e8" tabindex="-1">Comment as-tu connu Le Cartographe&nbsp;?</h2>
 
-   <div class="star">✦ ✦ ✦</div>
-
-   <fieldset>
-    <legend>Pour finir</legend>
-    <div class="q">
-     <label for="source"><span class="num">10.</span>Comment as-tu connu Le Cartographe ?</label>
-     <input type="text" id="source" name="source" required>
+    <div role="radiogroup" aria-labelledby="l-e8">
+     <label class="opt"><input type="radio" name="source" value="Instagram">Instagram</label>
+     <label class="opt"><input type="radio" name="source" value="TikTok">TikTok</label>
+     <label class="opt"><input type="radio" name="source" value="Facebook">Facebook</label>
+     <label class="opt"><input type="radio" name="source" value="Bouche-à-oreille">Quelqu&rsquo;un m&rsquo;en a parlé</label>
+     <label class="opt"><input type="radio" name="source" value="Autre">Autrement</label>
     </div>
-   </fieldset>
-
-   <button type="submit" id="btn">Je choisis mon créneau</button>
-   <p class="after">Tu arrives ensuite sur l'agenda pour réserver ton appel de 30 minutes.</p>
+    <p class="err" role="alert"></p>
+    <button type="button" class="suite auto">Continuer</button>
+   </section>
+   <section class="ecran" id="e9">
+    <h2 class="q" id="l-e9" tabindex="-1">Pour finir, comment je te joins&nbsp;?</h2>
+    <label class="champ">Prénom<input type="text" name="prenom" autocomplete="given-name"></label>
+    <label class="champ">Nom<input type="text" name="nom" autocomplete="family-name"></label>
+    <label class="champ">Adresse mail<input type="email" name="email" autocomplete="email" inputmode="email"></label>
+    <label class="champ">Numéro WhatsApp<input type="tel" name="whatsapp" autocomplete="tel" inputmode="tel"><small>Pour te joindre si la visio ne marche pas.</small></label>
+    <label class="opt"><input type="checkbox" name="majeur" value="Oui">J&rsquo;ai 18 ans ou plus</label>
+    <p class="err" role="alert"></p>
+    <button type="submit" id="btn">Envoyer et choisir mon créneau</button>
+    <p class="after">Tes réponses servent à préparer notre appel, et à rien d&rsquo;autre. <a href="/confidentialite" target="_blank" rel="noopener">Confidentialité</a></p>
+   </section>
+   <button type="button" id="retour" class="hidden">‹ Question précédente</button>
   </form>
  </div></div>
  <footer>Le Cartographe · 16°15′N 61°35′W</footer>
@@ -155,27 +182,87 @@
 
 <script>
 const CALENDLY = 'https://calendly.com/xavier-bolbec/30min';
-const form = document.getElementById('form');
+const form = document.getElementById('form'), E = [...form.querySelectorAll('.ecran')], $ = id => document.getElementById(id);
+let i = 0, envoiEnCours = false;
+const val = n => (new FormData(form).get(n) || '').toString().trim();
+function erreur(txt){ const p = E[i].querySelector('.err'); p.textContent = txt; p.classList.toggle('on', !!txt); }
+
+// Reprise des réponses déjà données dans « Je t'écoute » (même onglet, rien ne passe par l'adresse).
 const qs = new URLSearchParams(location.search);
+let repris = null; try { repris = JSON.parse(sessionStorage.getItem('ecoute') || 'null'); } catch (e) {}
+const TAB = { stade:{idee:'Une idée',commence:'Commencé, rien de lancé',lance:'Lancé, ne décolle pas',plusieurs:'Plusieurs idées'},
+  duree:{m6:'Moins de 6 mois',a1:'De 6 mois à 1 an',a3:'De 1 à 3 ans',p3:'Plus de 3 ans'},
+  temps:{m2:'Moins de 2 h',h5:'2 à 5 h',h10:'5 à 10 h',p10:'Plus de 10 h'} };
+function coche(n, v){ if (v) form.querySelectorAll('[name="' + n + '"]').forEach(x => { x.checked = x.value === v; }); }
+if (repris) {
+  form.projet.value = repris.projet || ''; form.objectif_30_jours.value = repris.objectif || '';
+  coche('avancement', TAB.stade[repris.stade]); coche('depuis', TAB.duree[repris.duree]); coche('heures', TAB.temps[repris.temps]);
+  form.prenom.value = repris.prenom || ''; form.email.value = repris.email || '';
+}
 if (qs.get('prenom')) form.prenom.value = qs.get('prenom');
 if (qs.get('email')) form.email.value = qs.get('email');
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const data = new FormData(form);
-  const btn = document.getElementById('btn'); btn.disabled = true; btn.textContent = 'Envoi en cours…';
-  try {
-    await fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(data).toString() });
-  } catch (err) {}
-  if (data.get('heures') === 'Moins de 2 h' || data.get('investir') === "Pas pour l'instant") {
-    form.classList.add('hidden');
-    document.querySelector('.inner > header').classList.add('hidden');
-    document.getElementById('pas').classList.remove('hidden');
-    window.scrollTo(0, 0);
-    return;
+
+function montre(n, bouge){
+  E[i].classList.remove('actif'); i = n; const e = E[i]; e.classList.add('actif');
+  document.querySelector('.inner > header').classList.toggle('hidden', i > 0);
+  $('retour').classList.toggle('hidden', i === 0);
+  $('repris').classList.toggle('hidden', !(repris && i === 0));
+  $('barre').style.width = Math.round((i + 1) / E.length * 100) + '%';
+  $('compte').textContent = i < 8 ? 'Question ' + (i + 1) + ' sur 10' : 'Questions 9 et 10 sur 10';
+  if (e.dataset.auto) e.querySelector('.suite').classList.toggle('vu', !!val(e.dataset.auto));
+  if (e.id === 'e4') $('l-e4').textContent = val('avancement') === 'Lancé, ne décolle pas' ? 'Qu\u2019est-ce qui fait qu\u2019il ne décolle pas\u00a0?' : 'Qu\u2019est-ce qui fait qu\u2019il n\u2019est pas encore lancé\u00a0?';
+  if (bouge) { document.querySelector('.panel').scrollIntoView({ block:'start' }); $('l-' + e.id).focus({ preventScroll:true }); }
+}
+function suivant(){
+  const e = E[i], t = e.querySelector('textarea');
+  if (t && t.value.trim().length < 3) { erreur('Écris au moins quelques mots, ça m\u2019aide à préparer notre appel.'); t.focus(); return; }
+  if (e.dataset.auto && !val(e.dataset.auto)) { erreur('Choisis une réponse pour continuer.'); return; }
+  erreur(''); montre(i + 1, true);
+}
+form.querySelectorAll('.suite').forEach(b => b.addEventListener('click', suivant));
+// Passage automatique au toucher ou au clic ; au clavier, on garde le bouton Continuer.
+E.filter(e => e.dataset.auto).forEach(e => e.querySelectorAll('.opt').forEach(l => {
+  l.querySelector('input').addEventListener('change', () => e.querySelector('.suite').classList.add('vu'));
+  l.addEventListener('pointerup', () => { const n = i; setTimeout(() => { if (i === n && val(e.dataset.auto)) suivant(); }, 260); });
+}));
+$('retour').addEventListener('click', () => { erreur(''); montre(i - 1, true); });
+
+async function envoie(data){
+  for (let k = 0; k < 2; k++) {
+    try {
+      const r = await fetch('/', { method:'POST', headers:{ 'Content-Type':'application/x-www-form-urlencoded' }, body:new URLSearchParams(data).toString() });
+      if (r.ok) return true;
+    } catch (err) {}
+    await new Promise(f => setTimeout(f, 1200));
   }
-  const p = new URLSearchParams({ name: (data.get('prenom') + ' ' + data.get('nom')).trim(), email: data.get('email') });
+  return false;
+}
+form.addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  if (i < E.length - 1) { suivant(); return; }
+  if (envoiEnCours) return;
+  if (!val('prenom') || !val('nom')) { erreur('Il me manque ton prénom ou ton nom.'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'))) { erreur('Cette adresse mail ne semble pas complète.'); return; }
+  if (val('whatsapp').replace(/\D/g, '').length < 8) { erreur('Ce numéro ne semble pas complet.'); return; }
+  if (!val('majeur')) { erreur('L\u2019accompagnement est réservé aux personnes majeures : coche la case pour continuer.'); return; }
+  erreur(''); envoiEnCours = true;
+  const btn = $('btn'), libelle = btn.textContent; btn.disabled = true; btn.textContent = 'Envoi en cours…';
+  const ok = await envoie(new FormData(form));
+  envoiEnCours = false; btn.disabled = false; btn.textContent = libelle;
+  if (!ok) { erreur('Tes réponses ne sont pas parties, sans doute à cause de la connexion. Elles sont toujours là : appuie de nouveau sur le bouton.'); return; }
+  const peu = val('heures') === 'Moins de 2 h', non = val('investir') === "Pas pour l'instant";
+  if (peu || non) {
+    $('pas-texte').textContent = peu
+      ? 'Un accompagnement de 30 jours demande au moins 2 heures par semaine. En dessous, tu n\u2019aurais pas le temps de faire ta part, et je préfère te le dire franchement plutôt que de te faire perdre un appel.'
+      : 'Tu me dis que ce n\u2019est pas le moment de te faire accompagner. C\u2019est noté, et je préfère ça à un appel qui te ferait perdre ton temps.';
+    if (repris) $('pas-lien').textContent = 'En attendant, reprends le premier pas que « Je t\u2019écoute » t\u2019a donné. C\u2019est lui qui compte maintenant.';
+    form.classList.add('hidden'); document.querySelector('.inner > header').classList.add('hidden'); $('pas').classList.remove('hidden');
+    window.scrollTo(0, 0); $('pas').querySelector('h1').focus(); return;
+  }
+  const p = new URLSearchParams({ name:(val('prenom') + ' ' + val('nom')).trim(), email:val('email') });
   window.location.href = CALENDLY + '?' + p.toString();
 });
+montre(0, false);
 </script>
 </body>
 </html>

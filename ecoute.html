@@ -458,6 +458,8 @@ f.addEventListener('submit',e=>{
     changement:document.getElementById('changement').value,
     email, accord:!!email&&document.getElementById('accord').checked, eng:''
   };
+  // Repris par le formulaire de candidature dans le même onglet, pour ne pas reposer les mêmes questions.
+  try{sessionStorage.setItem('ecoute',JSON.stringify({projet:donnees.probleme,objectif:donnees.changement,stade:donnees.stade,duree:donnees.duree,temps:donnees.temps,prenom:donnees.prenom,email}));}catch(e){}
   // Réponses dans Netlify tout de suite ; le mail part après l'engagement (au plus tard 4 minutes).
   document.getElementById('deja_fait').value=donnees.essais.join(' ; ');
   document.getElementById('tirage_champ').value=TIRAGE?'Oui':'';
