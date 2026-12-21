@@ -65,7 +65,11 @@ export default async (req) => {
     essais: Array.isArray(b.essais) ? b.essais.filter((e) => ESSAIS.includes(e)) : [],
     poids: parseInt(b.poids, 10) || 0,
     stade: STADES.includes(b.stade) ? b.stade : '',
-    temps: TEMPSL.includes(b.temps) ? b.temps : ''
+    temps: TEMPSL.includes(b.temps) ? b.temps : '',
+    eng_date: /^\d{4}-\d{2}-\d{2}$/.test(String(b.eng_date || '')) ? b.eng_date : '',
+    eng_heure: /^\d{2}:\d{2}$/.test(String(b.eng_heure || '')) ? b.eng_heure : '',
+    eng_lieu: String(b.eng_lieu || '').slice(0, 120),
+    eng_geste: String(b.eng_geste || '').slice(0, 300)
   };
 
   // Mail 1 : le repère, demandé par la personne, envoyé dans tous les cas.

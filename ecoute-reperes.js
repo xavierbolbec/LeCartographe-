@@ -94,7 +94,30 @@ var TEMPS={
  h10:"De 5 à 10 heures par semaine : c'est un vrai rythme. Le risque n'est pas le manque de temps, c'est de le remplir d'actions que personne ne voit.",
  p10:"Plus de 10 heures par semaine : le temps n'est pas ton problème. Ce qui manque, le plus souvent, c'est l'ordre des actions."};
 var JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
-function optionsJours(){var o="",d=new Date();for(var i=0;i<8;i++){var t=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);var val=JOURS[t.getDay()]+" "+t.getDate()+" "+MOIS[t.getMonth()];var lib=(i===0?"Aujourd'hui, ":i===1?"Demain, ":"")+val;o+='<option value="'+val+'">'+lib+'</option>';}return o;}
+function deux(n){return (n<10?"0":"")+n;}
+function optionsJours(){var o="",d=new Date();for(var i=0;i<8;i++){var t=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);var val=JOURS[t.getDay()]+" "+t.getDate()+" "+MOIS[t.getMonth()];var iso=t.getFullYear()+"-"+deux(t.getMonth()+1)+"-"+deux(t.getDate());var lib=(i===0?"Aujourd'hui, ":i===1?"Demain, ":"")+val;o+='<option value="'+val+'" data-iso="'+iso+'">'+lib+'</option>';}return o;}
+/* ---------- Agenda : l'engagement devient un vrai rendez-vous, à l'heure locale de la personne ---------- */
+// d.eng_date "AAAA-MM-JJ", d.eng_heure "HH:MM", d.eng_lieu, d.eng_geste. Durée : 30 minutes. Rappel : 15 minutes avant.
+function bornesAgenda(d){
+  var j=String(d.eng_date||"").replace(/-/g,""), h=String(d.eng_heure||"19:00").split(":"), hh=parseInt(h[0],10)||19, mm=parseInt(h[1],10)||0;
+  var t=new Date(2000,0,1,hh,mm+30), fin=t.getDate()>1;
+  var jf=j; if(fin){var x=new Date(parseInt(j.slice(0,4),10),parseInt(j.slice(4,6),10)-1,parseInt(j.slice(6,8),10)+1);jf=x.getFullYear()+deux(x.getMonth()+1)+deux(x.getDate());}
+  return {debut:j+"T"+deux(hh)+deux(mm)+"00", fin:jf+"T"+deux(t.getHours())+deux(t.getMinutes())+"00"};
+}
+function texteAgenda(d){return "Mon premier pas : "+(d.eng_geste||"")+".\n\n"+PLUS[d.blocage].signe+"\n\nLe Cartographe · lecartographe.netlify.app";}
+function lienAgenda(d){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(d.eng_date||"")))return "";
+  var b=bornesAgenda(d);
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Mon premier pas · Le Cartographe")+"&dates="+b.debut+"/"+b.fin+"&details="+encodeURIComponent(texteAgenda(d))+(d.eng_lieu?"&location="+encodeURIComponent(d.eng_lieu):"");
+}
+function icsAgenda(d){
+  var b=bornesAgenda(d), e=function(s){return String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");};
+  var now=new Date(), st=now.getUTCFullYear()+deux(now.getUTCMonth()+1)+deux(now.getUTCDate())+"T"+deux(now.getUTCHours())+deux(now.getUTCMinutes())+"00Z";
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Le Cartographe//Je t'ecoute//FR","CALSCALE:GREGORIAN","METHOD:PUBLISH","BEGIN:VEVENT",
+   "UID:"+Date.now()+"-"+Math.random().toString(36).slice(2)+"@lecartographe","DTSTAMP:"+st,"DTSTART:"+b.debut,"DTEND:"+b.fin,
+   "SUMMARY:"+e("Mon premier pas · Le Cartographe"),"DESCRIPTION:"+e(texteAgenda(d)),(d.eng_lieu?"LOCATION:"+e(d.eng_lieu):""),
+   "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+e("Mon premier pas"),"TRIGGER:-PT15M","END:VALARM","END:VEVENT","END:VCALENDAR"].filter(Boolean).join("\r\n");
+}
 var ANC={
  m6:"C'est récent. Ce n'est pas encore une habitude, et c'est le meilleur moment pour que ça n'en devienne pas une.",
  a1:"Ça dure depuis plusieurs mois. Ce n'est plus un passage, c'est en train de devenir ta façon de faire.",
@@ -148,7 +171,9 @@ function mail1(d){
   c+='<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 6px;"><tr><td style="border:1px solid #C9A227;border-radius:6px;padding:22px 18px;background:#182B45;">'+sur('Ton premier repère, cette semaine')+paraSerif(P.act(x),'font-size:19px;')+(d.eng?para('Ton engagement : <span style="color:#C9A227;">« '+esc(d.eng)+' »</span>.','padding-top:14px;'):'')+'</td></tr></table>';
   c+=titreBleu('Le piège de cette semaine')+para(P.piege);
   c+=titreBleu('Comment tu sauras que c\'est fait')+para(P.signe);
-  c+=para(d.eng?"Mets-le dans ton agenda maintenant, avec une alarme.":"Avant de fermer ce mail, ouvre ton agenda et note le moment où tu vas le faire. Un repère sans date reste une bonne intention.","padding-top:14px;");
+  var lien=d.eng?lienAgenda(d):"";
+  if(lien)c+=para("Si ce n'est pas déjà fait, mets-le dans ton agenda maintenant, avec une alarme.","padding-top:14px;")+'<div style="padding-top:12px;"><a href="'+esc(lien)+'" style="display:inline-block;border:1px solid #C9A227;color:#F2E6CE;'+F_SANS+'font-size:15px;font-weight:500;text-decoration:none;padding:12px 18px;border-radius:4px;">Ajouter à mon agenda</a></div>';
+  else c+=para(d.eng?"Mets-le dans ton agenda maintenant, avec une alarme.":"Avant de fermer ce mail, ouvre ton agenda et note le moment où tu vas le faire. Un repère sans date reste une bonne intention.","padding-top:14px;");
   c+=titreBleu('Ce qui viendra ensuite')+para(r.ensuite);
   if(nettoie(d.changement))c+=paraSerif("Dans 30 jours, tu aimerais : <span style=\"color:#C9A227;font-style:italic;\">"+esc(nettoie(d.changement))+"</span>. C'est ta ligne d'arrivée. Ton premier repère est le premier pas vers elle, pas toute la route.","padding-top:22px;");
   if(d.accord)c+=para("Dans sept jours, je t'écris pour savoir où tu en es.","padding-top:20px;color:#A9B8CA;font-size:16px;");
@@ -176,4 +201,4 @@ function mail2(d){
 function phraseRappel(d){
   return d.eng ? "tu avais prévu : « "+nettoie(d.eng)+" »." : "ton premier repère était de "+REP[d.blocage].rappel+".";
 }
-export { REP, PLUS, ANC, TENTE, STADE, TEMPS, ORDRE, esc, nettoie, tente, porteChaude, optionsJours, mail1, mail2, phraseRappel };
+export { REP, PLUS, ANC, TENTE, STADE, TEMPS, ORDRE, esc, nettoie, tente, porteChaude, optionsJours, lienAgenda, icsAgenda, mail1, mail2, phraseRappel };
