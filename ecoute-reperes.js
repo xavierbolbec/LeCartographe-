@@ -1,4 +1,4 @@
-// Le Cartographe · Je t'écoute : contenus des repères et des mails (v2 : question 4 bis, engagement, signe de réussite).
+// Le Cartographe · Je t'écoute : contenus des repères et des mails (v3 : centré sur le projet, stade, temps disponible, piège de la semaine).
 // Source unique, lue par la page /ecoute et par la fonction netlify/functions/ecoute.mjs.
 /* ---------- Contenus ---------- */
 var REP={
@@ -6,7 +6,7 @@ var REP={
   passe:"Si on te demandait ce que tu veux en une phrase, tu en dirais trois, et aucune ne te satisferait.",
   cause:"Tu cherches la solution avant d'avoir nommé le problème. Tant qu'il n'est pas nommé, aucune action ne paraît la bonne. Alors tu n'en fais aucune.",
   dis:"Le flou t'arrange un peu. Tant que rien n'est précis, rien ne peut échouer.",
-  action:"Cette semaine, écris une seule phrase qui commence par « Ce que je veux régler, c'est » et qui finit par quelque chose qu'une autre personne pourrait constater. Pas « être plus libre » : « ne plus dépendre d'un seul revenu ».",
+  action:"Cette semaine, écris une seule phrase qui commence par « Ce que je veux régler, c'est » et qui finit par quelque chose qu'une autre personne pourrait constater. Pas « lancer un truc à moi » : « vendre mes gâteaux sur commande à dix personnes de mon quartier ».",
   rappel:"écrire une seule phrase qui commence par « Ce que je veux régler, c'est », et qui finit par quelque chose qu'on peut constater",
   ensuite:"Une phrase claire ne dit pas encore par où commencer ni dans quel ordre.",
   relance:"Si ta phrase est écrite, relis-la à voix haute. Si elle tient en une respiration, elle est claire. Sinon, coupe tout ce qui vient après la première virgule."},
@@ -52,37 +52,47 @@ var REP={
   relance:"Si tes autres fronts sont en pause, ne les rouvre pas. Le premier qui te rappelle est un test, rarement une urgence."}
 };
 var PLUS={
- brouillard:{q:"Si tu devais le dire maintenant en une phrase, même imparfaite ?",ph:"Ce que je veux régler, c'est…",
-  act:function(x){return (x?"Ta phrase de départ : « "+x+" ». ":"")+"Prends dix minutes pour la réécrire jusqu'à ce qu'elle finisse par quelque chose qu'une autre personne pourrait constater. Pas « être plus libre » : « ne plus dépendre d'un seul revenu ».";},
-  geste:function(x){return "réécrire ma phrase jusqu'à ce qu'on puisse la constater";},
-  signe:"C'est réussi si ta phrase tient en une respiration et qu'un proche, en la lisant, saurait dire à quoi on verra que c'est réglé.",
+ brouillard:{piege:"Chercher la phrase parfaite. Une phrase vraie et imparfaite vaut mieux qu'une belle phrase vague : arrête-toi à la troisième version.",q:"Qu'est-ce qui reste le plus flou : ce que tu proposes, à qui, ou comment ?",ph:"Je ne sais pas à qui ça s'adresse…",
+  act:function(x){return (x?"Tu as écrit que le flou porte sur « "+x+" ». ":"")+"Prends dix minutes pour écrire ton projet en une seule phrase : ce que tu proposes, à qui, et ce qu'une autre personne pourra constater quand ce sera lancé. Pas « lancer un truc à moi » : « vendre mes gâteaux sur commande à dix personnes de mon quartier ».";},
+  geste:function(x){return "écrire mon projet en une phrase qu'on peut constater";},
+  signe:"C'est réussi si ta phrase tient en une respiration et qu'un proche, en la lisant, saurait dire ce que tu proposes et à qui.",
   dis:"Peut-être que le flou t'arrange un peu : tant que rien n'est précis, rien ne peut échouer."},
- report:{q:"Quel est le geste précis que tu repousses ?",ph:"Appeler la banque, écrire ma page de présentation…",
+ report:{piege:"Remplacer les dix minutes par de la préparation : « je vais d'abord me renseigner ». Se renseigner n'est pas commencer.",q:"Quel est le geste précis que tu repousses ?",ph:"Appeler la banque, écrire ma page de présentation…",
   act:function(x){return "Découpe "+(x?"« "+x+" »":"ce que tu repousses")+" jusqu'à ce que la première étape tienne en dix minutes. Pas « m'y mettre » : « ouvrir le document et écrire le titre ».";},
   geste:function(x){return "dix premières minutes sur "+(x?x:"ma première étape");},
   signe:"C'est réussi si, à l'heure prévue, les dix minutes sont faites, même mal faites.",
   dis:"Peut-être que tu es souvent occupé à autre chose d'utile, et que c'est ce qui t'évite de te sentir en faute."},
- carrefour:{q:"Entre quelles options hésites-tu ?",ph:"Rester salarié ou me lancer, ce local ou celui-là…",
+ carrefour:{piege:"Ajouter une option ou demander un avis de plus pendant la semaine. Jusqu'à ta date de décision, la liste est fermée.",q:"Entre quelles options hésites-tu ?",ph:"Rester salarié ou me lancer, ce local ou celui-là…",
   act:function(x){return (x?"Entre « "+x+" », c":"C")+"hoisis le seul critère qui compte le plus pour toi aujourd'hui. Classe tes options avec ce critère, et lui seul. Puis fixe la date de ta décision, dans les quatorze jours.";},
   geste:function(x){return "choisir mon critère et classer mes options";},
   signe:"C'est réussi si, à la date fixée, tu as annoncé ton choix à quelqu'un.",
   dis:"Peut-être que demander l'avis des autres te sert parfois à retarder la décision plus qu'à l'éclairer."},
- elan:{q:"Qu'est-ce que tu as commencé, puis lâché en route ?",ph:"Ma chaîne vidéo, ma formation, mon site…",
+ elan:{piege:"Relancer tout de suite avec l'énergie du début. Sans ligne d'arrivée écrite, tu t'arrêteras au même endroit que la dernière fois.",q:"Qu'est-ce que tu as commencé, puis lâché en route ?",ph:"Ma chaîne vidéo, ma formation, mon site…",
   act:function(x){return "Avant de relancer "+(x?"« "+x+" »":"quoi que ce soit")+", écris ce qui voudra dire « c'est fini » : un résultat visible et une date. Puis dis-le à une personne qui te le redemandera.";},
   geste:function(x){return "écrire ma ligne d'arrivée et la dire à quelqu'un";},
   signe:"C'est réussi si quelqu'un d'autre que toi connaît ta ligne d'arrivée et sa date.",
   dis:"Peut-être que tu as plusieurs débuts derrière toi, et que tu en parles moins volontiers que de leur lancement."},
- feuvert:{q:"Qu'est-ce qui te manque, selon toi, pour commencer ?",ph:"De l'argent, du temps, une compétence…",
+ feuvert:{piege:"Ranger une condition de confort dans la colonne « vraiment ». Pour chaque ligne, demande-toi si quelqu'un a déjà commencé sans ça.",q:"Qu'est-ce qui te manque, selon toi, pour commencer ?",ph:"De l'argent, du temps, une compétence…",
   act:function(x){return (x?"Tu as écrit qu'il te manque « "+x+" ». ":"")+"Fais deux colonnes : ce qui manque vraiment pour commencer, ce qui manque pour que ce soit parfait. Puis choisis un geste de trente minutes faisable avec ce que tu as déjà : un appel, une recherche, un brouillon.";},
   geste:function(x){return "faire mes deux colonnes et un premier geste de trente minutes";},
   signe:"C'est réussi si tu as fait un geste concret sans attendre ce qui te manque.",
   dis:"Peut-être que le « pas encore » te protège d'être jugé sur un début imparfait."},
- dispersion:{q:"Sur quels fronts avances-tu en ce moment ?",ph:"Mon travail, un projet, une formation…",
+ dispersion:{piege:"Mettre les autres fronts en pause dans ta tête seulement. Une pause qui n'est pas écrite n'est pas une pause.",q:"Sur quels fronts avances-tu en ce moment ?",ph:"Mon travail, un projet, une formation…",
   act:function(x){return "Parmi "+(x?"« "+x+" »":"tes fronts")+", choisis celui qui, une fois réglé, rendrait les autres plus simples. Écris les autres sur une feuille avec leur date de reprise, dans trente jours.";},
   geste:function(x){return "choisir mon front prioritaire et mettre les autres en pause";},
   signe:"C'est réussi si, pendant trente jours, tu n'as avancé que sur ce front.",
   dis:"Peut-être que dire oui à tout te donne l'impression d'avancer, et t'évite de renoncer à quelque chose."}
 };
+var STADE={
+ idee:"Ton projet n'existe encore que dans ta tête. Tant qu'aucune autre personne ne l'a vu, tu ne sais pas s'il intéresse quelqu'un : ton premier pas sert à le faire sortir.",
+ commence:"Tu as déjà travaillé dessus, mais rien ne se voit encore de l'extérieur. Le risque à ce stade : peaufiner longtemps ce que personne n'a encore vu.",
+ lance:"Ton projet existe, mais il ne décolle pas. Souvent, ce n'est pas le projet qui manque : c'est une proposition claire, montrée à assez de personnes.",
+ plusieurs:"Tu as plusieurs idées et tu n'as pas encore choisi. Tant que le choix n'est pas fait, chacune avance un peu et aucune n'arrive au bout."};
+var TEMPS={
+ m2:"Moins de 2 heures par semaine : c'est peu, mais assez pour un premier pas. Garde ton repère petit, et protège ton créneau comme un rendez-vous.",
+ h5:"De 2 à 5 heures par semaine : de quoi faire avancer un projet pour de bon, à condition de les mettre sur une seule priorité.",
+ h10:"De 5 à 10 heures par semaine : c'est un vrai rythme. Le risque n'est pas le manque de temps, c'est de le remplir d'actions que personne ne voit.",
+ p10:"Plus de 10 heures par semaine : le temps n'est pas ton problème. Ce qui manque, le plus souvent, c'est l'ordre des actions."};
 var JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 function optionsJours(){var o="",d=new Date();for(var i=0;i<8;i++){var t=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);var val=JOURS[t.getDay()]+" "+t.getDate()+" "+MOIS[t.getMonth()];var lib=(i===0?"Aujourd'hui, ":i===1?"Demain, ":"")+val;o+='<option value="'+val+'">'+lib+'</option>';}return o;}
 var ANC={
@@ -101,7 +111,7 @@ var ORDRE=["payant","gratuit","entourage","temps","rien"];
 function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function nettoie(s){s=String(s||"").trim().replace(/\s+/g," ");return s.replace(/[.!…\s]+$/,"");}
 function tente(e){for(var i=0;i<ORDRE.length;i++){if(e.indexOf(ORDRE[i])>-1)return ORDRE[i];}return null;}
-function porteChaude(d){return d.poids>=7 && (d.duree==="a3"||d.duree==="p3"||d.essais.indexOf("payant")>-1);}
+function porteChaude(d){return d.poids>=7 && d.temps!=="m2" && (d.duree==="a3"||d.duree==="p3"||d.essais.indexOf("payant")>-1||d.stade==="commence"||d.stade==="lance");}
 /* ---------- Mails (mêmes styles en ligne que les mails déjà envoyés) ---------- */
 var F_SERIF="font-family:Lora,Georgia,serif;", F_SANS="font-family:Poppins,Arial,sans-serif;";
 function cadre(contenu,pied){
@@ -124,8 +134,8 @@ function mail1(d){
   var r=REP[d.blocage], t=tente(d.essais), c="";
   c+=etoile();
   c+='<div style="text-align:center">'+sur('Ton premier repère')+'<div style="'+F_SERIF+'font-weight:500;font-size:27px;line-height:1.2;color:#F2E6CE;padding-bottom:14px;">'+(d.prenom?esc(d.prenom)+',':'Bonjour,')+'</div></div>';
-  c+=para("Tu as pris quatre minutes pour me dire ce qui te pèse. Voici ton repère. Garde ce mail, tu en auras besoin dans quelques jours.");
-  c+='<div style="'+F_SANS+'font-size:15px;color:#A9B8CA;padding:22px 0 4px;">Tu as écrit :</div>';
+  c+=para("Tu as pris quatre minutes pour me parler de ton projet. Voici ton repère. Garde ce mail, tu en auras besoin dans quelques jours.");
+  c+='<div style="'+F_SANS+'font-size:15px;color:#A9B8CA;padding:22px 0 4px;">Ton projet :</div>';
   c+='<div style="'+F_SERIF+'font-style:italic;font-size:20px;line-height:1.5;color:#F2E6CE;">« '+esc(nettoie(d.probleme))+' »</div>';
   c+='<div style="border-top:1px solid rgba(201,162,39,.4);margin:26px 0 20px;font-size:0;line-height:0;">&nbsp;</div>';
   c+=sur('Ce qui bloque')+'<div style="'+F_SERIF+'font-weight:500;font-size:26px;color:#F2E6CE;padding-bottom:4px;">'+r.nom+'</div>';
@@ -133,12 +143,14 @@ function mail1(d){
   c+=titreBleu('La cause')+para(r.cause);
   var P=PLUS[d.blocage], x=esc(nettoie(d.precis));
   c+=titreBleu('Une hypothèse, à toi de voir')+para(P.dis+" Si ce n'est pas ton cas, ignore cette ligne.");
-  if(d.duree||t){c+='<div style="border-left:2px solid #4EC3E8;padding:2px 0 2px 16px;margin:22px 0 0;">'+(d.duree?paraSerif(ANC[d.duree]):'')+(t?paraSerif(TENTE[t],d.duree?'padding-top:10px;':''):'')+'</div>';}
+  var lignes=[d.stade&&STADE[d.stade],d.duree&&ANC[d.duree],t&&TENTE[t],d.temps&&TEMPS[d.temps]].filter(Boolean);
+  if(lignes.length){c+='<div style="border-left:2px solid #4EC3E8;padding:2px 0 2px 16px;margin:22px 0 0;">'+lignes.map(function(l,i){return paraSerif(l,i?'padding-top:10px;':'');}).join('')+'</div>';}
   c+='<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 6px;"><tr><td style="border:1px solid #C9A227;border-radius:6px;padding:22px 18px;background:#182B45;">'+sur('Ton premier repère, cette semaine')+paraSerif(P.act(x),'font-size:19px;')+(d.eng?para('Ton engagement : <span style="color:#C9A227;">« '+esc(d.eng)+' »</span>.','padding-top:14px;'):'')+'</td></tr></table>';
+  c+=titreBleu('Le piège de cette semaine')+para(P.piege);
   c+=titreBleu('Comment tu sauras que c\'est fait')+para(P.signe);
   c+=para(d.eng?"Mets-le dans ton agenda maintenant, avec une alarme.":"Avant de fermer ce mail, ouvre ton agenda et note le moment où tu vas le faire. Un repère sans date reste une bonne intention.","padding-top:14px;");
   c+=titreBleu('Ce qui viendra ensuite')+para(r.ensuite);
-  if(nettoie(d.changement))c+=paraSerif("Tu as écrit que si c'était réglé, <span style=\"color:#C9A227;font-style:italic;\">"+esc(nettoie(d.changement))+"</span>. C'est ça, ta ligne d'arrivée.","padding-top:22px;");
+  if(nettoie(d.changement))c+=paraSerif("Dans 30 jours, tu aimerais : <span style=\"color:#C9A227;font-style:italic;\">"+esc(nettoie(d.changement))+"</span>. C'est ta ligne d'arrivée. Ton premier repère est le premier pas vers elle, pas toute la route.","padding-top:22px;");
   if(d.accord)c+=para("Dans sept jours, je t'écris pour savoir où tu en es.","padding-top:20px;color:#A9B8CA;font-size:16px;");
   c+='<div style="border-top:1px solid rgba(201,162,39,.4);margin:28px 0 20px;font-size:0;line-height:0;">&nbsp;</div>';
   c+='<div style="text-align:center">'+sur('Si tu veux aller plus loin')+para("Si tu veux être accompagné pour lancer ton projet, on peut en parler lors d'un appel de 30 minutes, offert et sans engagement.","text-align:center;")+
@@ -164,4 +176,4 @@ function mail2(d){
 function phraseRappel(d){
   return d.eng ? "tu avais prévu : « "+nettoie(d.eng)+" »." : "ton premier repère était de "+REP[d.blocage].rappel+".";
 }
-export { REP, PLUS, ANC, TENTE, ORDRE, esc, nettoie, tente, porteChaude, optionsJours, mail1, mail2, phraseRappel };
+export { REP, PLUS, ANC, TENTE, STADE, TEMPS, ORDRE, esc, nettoie, tente, porteChaude, optionsJours, mail1, mail2, phraseRappel };

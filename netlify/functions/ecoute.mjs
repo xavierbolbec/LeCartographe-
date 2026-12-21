@@ -6,6 +6,8 @@ const XAVIER = 'xavier.bolbec@gmail.com';
 const NOM_LISTE = "Je t'écoute";
 const ATTRIBUTS = ['ECOUTE_REPERE', 'ECOUTE_RAPPEL', 'ECOUTE_RELANCE', 'ECOUTE_DATE'];
 const DUREES = ['m6', 'a1', 'a3', 'p3'];
+const STADES = ['idee', 'commence', 'lance', 'plusieurs'];
+const TEMPSL = ['m2', 'h5', 'h10', 'p10'];
 const ESSAIS = ['rien', 'entourage', 'temps', 'gratuit', 'payant', 'autre'];
 
 let listeId = null;
@@ -61,7 +63,9 @@ export default async (req) => {
     blocage: b.blocage,
     duree: DUREES.includes(b.duree) ? b.duree : '',
     essais: Array.isArray(b.essais) ? b.essais.filter((e) => ESSAIS.includes(e)) : [],
-    poids: parseInt(b.poids, 10) || 0
+    poids: parseInt(b.poids, 10) || 0,
+    stade: STADES.includes(b.stade) ? b.stade : '',
+    temps: TEMPSL.includes(b.temps) ? b.temps : ''
   };
 
   // Mail 1 : le repère, demandé par la personne, envoyé dans tous les cas.
