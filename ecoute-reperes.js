@@ -6,8 +6,8 @@ var REP={
   passe:"Si on te demandait ce que tu veux en une phrase, tu en dirais trois, et aucune ne te satisferait.",
   cause:"Tu cherches la solution avant d'avoir nommé le problème. Tant qu'il n'est pas nommé, aucune action ne paraît la bonne. Alors tu n'en fais aucune.",
   dis:"Le flou t'arrange un peu. Tant que rien n'est précis, rien ne peut échouer.",
-  action:"Cette semaine, écris une seule phrase qui commence par « Ce que je veux régler, c'est » et qui finit par quelque chose qu'une autre personne pourrait constater. Pas « lancer un truc à moi » : « vendre mes gâteaux sur commande à dix personnes de mon quartier ».",
-  rappel:"écrire une seule phrase qui commence par « Ce que je veux régler, c'est », et qui finit par quelque chose qu'on peut constater",
+  action:"Cette semaine, écris ton projet en une seule phrase : ce que tu proposes, à qui, et ce qu'une autre personne pourra constater quand ce sera lancé. Pas « lancer un truc à moi » : « vendre mes gâteaux sur commande à dix personnes de mon quartier ».",
+  rappel:"écrire ton projet en une seule phrase : ce que tu proposes, à qui, et ce qu'on pourra constater",
   ensuite:"Une phrase claire ne dit pas encore par où commencer ni dans quel ordre.",
   relance:"Si ta phrase est écrite, relis-la à voix haute. Si elle tient en une respiration, elle est claire. Sinon, coupe tout ce qui vient après la première virgule."},
  report:{nom:"Le Report",
@@ -27,7 +27,7 @@ var REP={
   ensuite:"Tenir ta décision quand le doute reviendra, et il reviendra.",
   relance:"Si ta date de décision approche, regarde ton critère et laisse les avis de côté. Une décision prise à la date fixée vaut mieux qu'une meilleure prise trop tard."},
  elan:{nom:"L'Élan coupé",
-  passe:"Tu démarres fort, avec de l'énergie et des idées. Puis, à mi-chemin, ça s'essouffle sans que tu saches dire quand.",
+  passe:"Tu démarres fort, avec de l'envie et des idées. Puis, à mi-chemin, ça s'essouffle sans que tu saches dire quand.",
   cause:"Ton projet n'a pas de fin définie. Sans ligne d'arrivée visible, l'effort perd son sens dès que la nouveauté disparaît.",
   dis:"Tu as sans doute plusieurs débuts derrière toi. Tu en parles moins volontiers que de leur lancement.",
   action:"Avant de relancer quoi que ce soit, écris ce qui voudra dire « c'est fini » : un résultat visible et une date. Puis dis-le à une personne qui te le redemandera.",
@@ -44,7 +44,7 @@ var REP={
   relance:"Si ton action est faite avec ce que tu avais, note ce qu'elle t'a appris. Tu verras souvent que la colonne « ce qui manque vraiment » était plus courte que prévu."},
  dispersion:{nom:"La Dispersion",
   passe:"Tu avances sur plusieurs fronts à la fois. Tes journées sont pleines, et pourtant rien n'arrive au bout.",
-  cause:"Pas de priorité unique. Chaque front prend un peu d'énergie, aucun n'en reçoit assez pour aboutir.",
+  cause:"Pas de priorité unique. Chaque front prend un peu de ton temps, aucun n'en reçoit assez pour aboutir.",
   dis:"Dire oui à tout te donne l'impression d'avancer, et t'évite de renoncer à quelque chose.",
   action:"Choisis le front qui, une fois réglé, rendrait les autres plus simples. Mets les autres en pause, par écrit, pendant trente jours.",
   rappel:"choisir le front qui rendrait les autres plus simples, et mettre les autres en pause par écrit pendant trente jours",
@@ -67,7 +67,7 @@ var PLUS={
   geste:function(x){return "choisir mon critère et classer mes options";},
   signe:"C'est réussi si, à la date fixée, tu as annoncé ton choix à quelqu'un.",
   dis:"Peut-être que demander l'avis des autres te sert parfois à retarder la décision plus qu'à l'éclairer."},
- elan:{piege:"Relancer tout de suite avec l'énergie du début. Sans ligne d'arrivée écrite, tu t'arrêteras au même endroit que la dernière fois.",q:"Qu'est-ce que tu as commencé, puis lâché en route ?",ph:"Ma chaîne vidéo, ma formation, mon site…",
+ elan:{piege:"Relancer tout de suite avec l'élan du début. Sans ligne d'arrivée écrite, tu t'arrêteras au même endroit que la dernière fois.",q:"Qu'est-ce que tu as commencé, puis lâché en route ?",ph:"Ma chaîne vidéo, ma formation, mon site…",
   act:function(x){return "Avant de relancer "+(x?"« "+x+" »":"quoi que ce soit")+", écris ce qui voudra dire « c'est fini » : un résultat visible et une date. Puis dis-le à une personne qui te le redemandera.";},
   geste:function(x){return "écrire ma ligne d'arrivée et la dire à quelqu'un";},
   signe:"C'est réussi si quelqu'un d'autre que toi connaît ta ligne d'arrivée et sa date.",
@@ -86,13 +86,13 @@ var PLUS={
 var STADE={
  idee:"Ton projet n'existe encore que dans ta tête. Tant qu'aucune autre personne ne l'a vu, tu ne sais pas s'il intéresse quelqu'un : ton premier pas sert à le faire sortir.",
  commence:"Tu as déjà travaillé dessus, mais rien ne se voit encore de l'extérieur. Le risque à ce stade : peaufiner longtemps ce que personne n'a encore vu.",
- lance:"Ton projet existe, mais il ne décolle pas. Souvent, ce n'est pas le projet qui manque : c'est une proposition claire, montrée à assez de personnes.",
+ lance:"Ton projet existe, mais il ne décolle pas. Souvent, il lui manque une proposition claire, montrée à assez de personnes.",
  plusieurs:"Tu as plusieurs idées et tu n'as pas encore choisi. Tant que le choix n'est pas fait, chacune avance un peu et aucune n'arrive au bout."};
 var TEMPS={
  m2:"Moins de 2 heures par semaine : c'est peu, mais assez pour un premier pas. Garde ton repère petit, et protège ton créneau comme un rendez-vous.",
  h5:"De 2 à 5 heures par semaine : de quoi faire avancer un projet pour de bon, à condition de les mettre sur une seule priorité.",
- h10:"De 5 à 10 heures par semaine : c'est un vrai rythme. Le risque n'est pas le manque de temps, c'est de le remplir d'actions que personne ne voit.",
- p10:"Plus de 10 heures par semaine : le temps n'est pas ton problème. Ce qui manque, le plus souvent, c'est l'ordre des actions."};
+ h10:"De 5 à 10 heures par semaine : c'est un vrai rythme. Le risque, c'est de le remplir d'actions que personne ne voit.",
+ p10:"Plus de 10 heures par semaine : tu as le temps. Ce qui manque le plus souvent, c'est l'ordre des actions."};
 var JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 function deux(n){return (n<10?"0":"")+n;}
 function optionsJours(){var o="",d=new Date();for(var i=0;i<8;i++){var t=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);var val=JOURS[t.getDay()]+" "+t.getDate()+" "+MOIS[t.getMonth()];var iso=t.getFullYear()+"-"+deux(t.getMonth()+1)+"-"+deux(t.getDate());var lib=(i===0?"Aujourd'hui, ":i===1?"Demain, ":"")+val;o+='<option value="'+val+'" data-iso="'+iso+'">'+lib+'</option>';}return o;}
@@ -110,25 +110,17 @@ function lienAgenda(d){
   var b=bornesAgenda(d);
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Mon premier pas · Le Cartographe")+"&dates="+b.debut+"/"+b.fin+"&details="+encodeURIComponent(texteAgenda(d))+(d.eng_lieu?"&location="+encodeURIComponent(d.eng_lieu):"");
 }
-function icsAgenda(d){
-  var b=bornesAgenda(d), e=function(s){return String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");};
-  var now=new Date(), st=now.getUTCFullYear()+deux(now.getUTCMonth()+1)+deux(now.getUTCDate())+"T"+deux(now.getUTCHours())+deux(now.getUTCMinutes())+"00Z";
-  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Le Cartographe//Je t'ecoute//FR","CALSCALE:GREGORIAN","METHOD:PUBLISH","BEGIN:VEVENT",
-   "UID:"+Date.now()+"-"+Math.random().toString(36).slice(2)+"@lecartographe","DTSTAMP:"+st,"DTSTART:"+b.debut,"DTEND:"+b.fin,
-   "SUMMARY:"+e("Mon premier pas · Le Cartographe"),"DESCRIPTION:"+e(texteAgenda(d)),(d.eng_lieu?"LOCATION:"+e(d.eng_lieu):""),
-   "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+e("Mon premier pas"),"TRIGGER:-PT15M","END:VALARM","END:VEVENT","END:VCALENDAR"].filter(Boolean).join("\r\n");
-}
 var ANC={
- m6:"C'est récent. Ce n'est pas encore une habitude, et c'est le meilleur moment pour que ça n'en devienne pas une.",
- a1:"Ça dure depuis plusieurs mois. Ce n'est plus un passage, c'est en train de devenir ta façon de faire.",
- a3:"Plus d'un an. À ce stade, ce qui coûte le plus n'est plus le problème : c'est le temps qu'il te prend.",
- p3:"Plus de trois ans. Ce problème fait partie du décor. Il ne se réglera pas par la seule volonté, sinon ce serait déjà fait."};
+ m6:"Ton idée est récente. C'est le meilleur moment pour agir, avant qu'elle devienne un « un jour ».",
+ a1:"Tu y penses depuis plusieurs mois. Chaque mois qui passe rend ton projet un peu plus facile à repousser.",
+ a3:"Plus d'un an. À ce stade, ce qui te coûte le plus, c'est le temps qui passe sans que ton projet existe.",
+ p3:"Plus de trois ans. Ton projet fait partie du décor. La volonté seule ne suffira pas, sinon il serait déjà lancé."};
 var TENTE={
- payant:"Tu as déjà investi pour le régler. Ce n'est ni la volonté ni l'information qui manque : c'est l'application à ton cas.",
+ payant:"Tu as déjà investi pour avancer. Ce n'est ni la volonté ni l'information qui manque : c'est l'application à ton cas.",
  gratuit:"Tu as lu, regardé, écouté. Ce n'est pas l'information qui te manque.",
  entourage:"Tu en as parlé autour de toi. Tes proches te veulent du bien, mais ils te connaissent trop pour te bousculer.",
- temps:"Tu as laissé le temps faire. Il n'a rien réglé, et c'est déjà une information.",
- rien:"Tu n'as encore rien tenté. Le repère ci-dessous est peut-être ton premier geste."};
+ temps:"Tu as attendu le bon moment. Il n'est pas venu tout seul, et c'est déjà une information.",
+ rien:"Tu n'as encore rien tenté. Le premier pas ci-dessous sera donc le premier."};
 var ORDRE=["payant","gratuit","entourage","temps","rien"];
 
 function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
@@ -175,11 +167,13 @@ function mail1(d){
   if(lien)c+=para("Si ce n'est pas déjà fait, mets-le dans ton agenda maintenant, avec une alarme.","padding-top:14px;")+'<div style="padding-top:12px;"><a href="'+esc(lien)+'" style="display:inline-block;border:1px solid #C9A227;color:#F2E6CE;'+F_SANS+'font-size:15px;font-weight:500;text-decoration:none;padding:12px 18px;border-radius:4px;">Ajouter à mon agenda</a></div>';
   else c+=para(d.eng?"Mets-le dans ton agenda maintenant, avec une alarme.":"Avant de fermer ce mail, ouvre ton agenda et note le moment où tu vas le faire. Un repère sans date reste une bonne intention.","padding-top:14px;");
   c+=titreBleu('Ce qui viendra ensuite')+para(r.ensuite);
-  if(nettoie(d.changement))c+=paraSerif("Dans 30 jours, tu aimerais : <span style=\"color:#C9A227;font-style:italic;\">"+esc(nettoie(d.changement))+"</span>. C'est ta ligne d'arrivée. Ton premier repère est le premier pas vers elle, pas toute la route.","padding-top:22px;");
+  if(nettoie(d.changement))c+=paraSerif("Dans 30 jours, tu aimerais : <span style=\"color:#C9A227;font-style:italic;\">"+esc(nettoie(d.changement))+"</span>. C'est ta ligne d'arrivée. Ton premier pas en est le début.","padding-top:22px;");
   if(d.accord)c+=para("Dans sept jours, je t'écris pour savoir où tu en es.","padding-top:20px;color:#A9B8CA;font-size:16px;");
   c+='<div style="border-top:1px solid rgba(201,162,39,.4);margin:28px 0 20px;font-size:0;line-height:0;">&nbsp;</div>';
+  if(d.temps!=='m2'){
   c+='<div style="text-align:center">'+sur('Si tu veux aller plus loin')+para("Si tu veux être accompagné pour lancer ton projet, on peut en parler lors d'un appel de 30 minutes, offert et sans engagement.","text-align:center;")+
      '<a href="https://lecartographe.netlify.app/" style="display:inline-block;margin-top:14px;background:#C9A227;color:#0E1B2E;'+F_SANS+'font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:15px 22px;border-radius:4px;">Découvrir l\'accompagnement</a></div>';
+  }
   return cadre(c,"Tu reçois ce mail parce que tu as demandé ton repère sur lecartographe.netlify.app/ecoute."+(d.accord?"":"<br>Tu ne recevras rien d'autre de ma part."));
 }
 function mail2(d){
@@ -201,4 +195,4 @@ function mail2(d){
 function phraseRappel(d){
   return d.eng ? "tu avais prévu : « "+nettoie(d.eng)+" »." : "ton premier repère était de "+REP[d.blocage].rappel+".";
 }
-export { REP, PLUS, ANC, TENTE, STADE, TEMPS, ORDRE, esc, nettoie, tente, porteChaude, optionsJours, lienAgenda, icsAgenda, mail1, mail2, phraseRappel };
+export { REP, PLUS, ANC, TENTE, STADE, TEMPS, ORDRE, esc, nettoie, tente, porteChaude, optionsJours, lienAgenda, mail1, mail2, phraseRappel };

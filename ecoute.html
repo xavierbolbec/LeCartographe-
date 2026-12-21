@@ -118,8 +118,6 @@ footer a{font-size:14px;text-decoration:none;color:var(--texte-doux);margin-left
 .engage .btn{margin-top:6px;font-size:15px;padding:14px}
 .engagement{font-family:var(--serif)!important;font-size:19px!important;color:var(--creme)!important;margin-top:14px!important}
 .engagement b{color:var(--or);font-weight:500}
-.agenda{margin-top:16px}.agenda .btn{margin-top:0;font-size:15px;padding:14px}
-.lien-g{display:block;text-align:center;color:var(--texte-doux);font-size:15px;margin-top:12px;text-underline-offset:3px}
 .ligne-arrivee{font-family:var(--serif);font-size:18px;color:var(--creme)}
 .ligne-arrivee em{color:var(--or)}
 .inscrit{font-size:15px;color:var(--texte-doux);text-align:center;margin-top:14px}
@@ -296,7 +294,7 @@ footer a{font-size:14px;text-decoration:none;color:var(--texte-doux);margin-left
 
 
 <script type="module">
-import { REP, PLUS, ANC, TENTE, STADE, TEMPS, esc, nettoie, tente, porteChaude, optionsJours, lienAgenda, icsAgenda } from '/ecoute-reperes.js';
+import { REP, PLUS, ANC, TENTE, STADE, TEMPS, esc, nettoie, tente, porteChaude, optionsJours } from '/ecoute-reperes.js';
 {
 const f=document.getElementById('f');
 const res=document.getElementById('resultat');
@@ -363,11 +361,11 @@ function resultat(d){
   h+='<div class="action"><p class="sur">Ton premier pas, cette semaine</p><p>'+P.act(x)+'</p>';
   h+='<div class="engage" id="engage"><p class="titre">Quand le feras-tu ?</p><div class="ligne"><select id="quand" aria-label="Jour">'+optionsJours()+'</select><input type="time" id="heure" value="19:00" aria-label="Heure"></div>';
   h+='<input type="text" id="ou" placeholder="Où ? Chez moi, au bureau, dans la voiture…" aria-label="Lieu"><button class="btn" type="button" id="engager">Je m&rsquo;engage</button></div>';
-  h+='<div id="engagement" style="display:none"><p class="engagement" id="eng-texte"></p><div class="agenda"><a class="btn" id="ics" href="#">Ajouter à mon agenda</a><a class="lien-g" id="lien-g" href="#" target="_blank" rel="noopener">Plutôt Google Agenda</a></div><p class="aide" style="margin-top:10px">Avec un rappel 15 minutes avant. C&rsquo;est ce qui fait la différence entre une intention et un rendez-vous.</p></div></div>';
+  h+='<div id="engagement" style="display:none"><p class="engagement" id="eng-texte"></p></div></div>';
   h+='<div class="bloc"><p class="titre">Le piège de cette semaine</p><p>'+P.piege+'</p></div>';
   h+='<div class="bloc"><p class="titre">Comment tu sauras que c&rsquo;est fait</p><p>'+P.signe+'</p></div>';
   h+='<div class="bloc"><p class="titre">Ce que ce premier pas ne règle pas encore</p><p>'+r.ensuite+' C&rsquo;est là que la plupart des projets s&rsquo;arrêtent, et c&rsquo;est ce qu&rsquo;on construit ensemble en 30 jours, avec un plan pensé à partir de ta façon de fonctionner.</p></div>';
-  if(nettoie(d.changement)){h+='<p class="ligne-arrivee">Dans 30 jours, tu aimerais : <em>'+esc(nettoie(d.changement))+'</em>. C&rsquo;est ta ligne d&rsquo;arrivée. Ton premier pas va vers elle, pas toute la route.</p>';}
+  if(nettoie(d.changement)){h+='<p class="ligne-arrivee">Dans 30 jours, tu aimerais : <em>'+esc(nettoie(d.changement))+'</em>. C&rsquo;est ta ligne d&rsquo;arrivée. Ton premier pas en est le début.</p>';}
   h+='</div><div class="pan centre">'+sep();
   if(porteChaude(d)){
     const q=new URLSearchParams({prenom:d.prenom||'',email:d.email||''}).toString();
@@ -382,7 +380,10 @@ function resultat(d){
     h+='<div class="duo" style="margin-top:14px"><input type="email" id="email2" placeholder="Ton adresse mail" autocomplete="email" aria-label="Adresse mail"></div>';
     h+='<button class="btn" type="button" id="recevoir">Recevoir mon repère</button><p class="inscrit" id="etat2"></p>';
   }
-  if(!porteChaude(d)){
+  if(d.temps==='m2'){
+    // Moins de 2 h par semaine : le formulaire de candidature écarte ce cas, on ne l'y envoie pas.
+    h+='</div><div class="pan centre">'+sep()+'<p class="sur">Et ensuite</p><h2>Commence par ce premier pas.</h2><p class="intro">Un accompagnement de 30 jours demande au moins 2 heures par semaine. Fais d&rsquo;abord ce premier pas : s&rsquo;il tient, ton projet te dira vite s&rsquo;il mérite plus de temps. Ce jour-là, on pourra en parler.</p>';
+  }else if(!porteChaude(d)){
     const q2=new URLSearchParams({prenom:d.prenom||'',email:d.email||''}).toString();
     h+='</div><div class="pan centre">'+sep()+'<p class="sur">Et maintenant</p><h2>On regarde ton projet ensemble&nbsp;?</h2><p class="intro">Si tu veux aller plus loin que ce premier pas, parlons-en. En 30 minutes, offertes et sans engagement, on regarde ton projet et on voit s&rsquo;il peut être lancé dans les 30 prochains jours.</p>';
     h+='<a class="btn" href="/candidature?'+q2+'">Je réserve mon appel offert</a>';
@@ -426,6 +427,12 @@ f.addEventListener('change',e=>{
   if(ec&&ec.dataset.auto===e.target.name&&ec===ecrans[i]){clearTimeout(attente);attente=setTimeout(suivant,320);}
 });
 f.addEventListener('input',e=>{const c=e.target.closest('.champ');if(c)c.classList.remove('invalide');});
+// Revenir en arrière puis toucher la même réponse ne déclenche pas « change » : le clic fait aussi avancer.
+f.addEventListener('click',e=>{
+  const t=e.target; if(!(t instanceof HTMLInputElement)||t.type!=='radio')return;
+  const ec=t.closest('.ecran');
+  if(ec&&ec.dataset.auto===t.name&&ec===ecrans[i]){clearTimeout(attente);attente=setTimeout(suivant,320);}
+});
 document.getElementById('sans-mail').addEventListener('click',()=>{
   sansMail=true; document.getElementById('email').value='';
   f.requestSubmit(); sansMail=false;
@@ -473,11 +480,7 @@ f.addEventListener('submit',e=>{
     const px=nettoie(donnees.precis);donnees.eng_geste=PLUS[donnees.blocage].geste(px?px.charAt(0).toLowerCase()+px.slice(1):'');
     donnees.eng=q+' à '+heure+(ou?', '+ou:'')+' : '+donnees.eng_geste;
     donnees.eng_date=iso; donnees.eng_heure=/^\d{2}:\d{2}/.test(hm)?hm.slice(0,5):'19:00'; donnees.eng_lieu=ou;
-    document.getElementById('eng-texte').innerHTML='C&rsquo;est noté : <b>« '+esc(donnees.eng)+' »</b>.'+(donnees.email?' Il part aussi dans ton mail.':'');
-    // Agenda : fichier .ics (iPhone, Android, Outlook) et lien Google Agenda.
-    const ics=document.getElementById('ics');
-    try{ics.href=URL.createObjectURL(new Blob([icsAgenda(donnees)],{type:'text/calendar'}));ics.download='mon-premier-pas.ics';}catch(e){ics.style.display='none';}
-    document.getElementById('lien-g').href=lienAgenda(donnees);
+    document.getElementById('eng-texte').innerHTML='C&rsquo;est noté : <b>« '+esc(donnees.eng)+' »</b>.'+(donnees.email?' Il part dans ton mail, avec un bouton pour l&rsquo;ajouter à ton agenda.':' Note-le dans ton agenda maintenant, avec une alarme.');
     document.getElementById('engagement').style.display='block';
     document.getElementById('engage').style.display='none';
     // Engagement enregistré dans Netlify (formulaire « je-t-ecoute-engagement »), pour que Xavier le voie.
