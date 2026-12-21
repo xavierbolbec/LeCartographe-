@@ -123,6 +123,8 @@ var TENTE={
  rien:"Tu n'as encore rien tenté. Le premier pas ci-dessous sera donc le premier."};
 var ORDRE=["payant","gratuit","entourage","temps","rien"];
 
+// Apostrophes typographiques dans tout texte affiché (entre deux lettres seulement, le code n'est pas touché).
+function typo(s){return String(s).replace(/([A-Za-zÀ-ÿ])'(?=[A-Za-zÀ-ÿ])/g,"$1\u2019");}
 function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function nettoie(s){s=String(s||"").trim().replace(/\s+/g," ");return s.replace(/[.!…\s]+$/,"");}
 function tente(e){for(var i=0;i<ORDRE.length;i++){if(e.indexOf(ORDRE[i])>-1)return ORDRE[i];}return null;}
@@ -174,7 +176,7 @@ function mail1(d){
   c+='<div style="text-align:center">'+sur('Si tu veux aller plus loin')+para("Si tu veux être accompagné pour lancer ton projet, on peut en parler lors d'un appel de 30 minutes, offert et sans engagement.","text-align:center;")+
      '<a href="https://lecartographe.netlify.app/" style="display:inline-block;margin-top:14px;background:#C9A227;color:#0E1B2E;'+F_SANS+'font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:15px 22px;border-radius:4px;">Découvrir l\'accompagnement</a></div>';
   }
-  return cadre(c,"Tu reçois ce mail parce que tu as demandé ton repère sur lecartographe.netlify.app/ecoute."+(d.accord?"":"<br>Tu ne recevras rien d'autre de ma part."));
+  return typo(cadre(c,"Tu reçois ce mail parce que tu as demandé ton repère sur lecartographe.netlify.app/ecoute."+(d.accord?"":"<br>Tu ne recevras rien d'autre de ma part.")));
 }
 function mail2(d){
   var r=REP[d.blocage], c="";
@@ -187,12 +189,12 @@ function mail2(d){
      para("Je lis chaque réponse.","padding-top:12px;font-size:15px;color:#A9B8CA;")+'</td></tr></table>';
   c+=para("Si c'est « pas encore », pas de jugement. Dis-moi en une phrase ce qui a coincé.","padding-top:16px;");
   c+=titreBleu('Pour la suite')+para(r.relance);
-  return cadre(c,"Tu reçois ce mail parce que tu as accepté de recevoir les messages du Cartographe.");
+  return typo(cadre(c,"Tu reçois ce mail parce que tu as accepté de recevoir les messages du Cartographe."));
 }
 
 
 // Phrase de rappel pour le mail 2 (attribut Brevo ECOUTE_RAPPEL, insérée après « Il y a une semaine, »).
 function phraseRappel(d){
-  return d.eng ? "tu avais prévu : « "+nettoie(d.eng)+" »." : "ton premier repère était de "+REP[d.blocage].rappel+".";
+  return typo(d.eng ? "tu avais prévu : « "+nettoie(d.eng)+" »." : "ton premier repère était de "+REP[d.blocage].rappel+".");
 }
-export { REP, PLUS, ANC, TENTE, STADE, TEMPS, ORDRE, esc, nettoie, tente, porteChaude, optionsJours, lienAgenda, mail1, mail2, phraseRappel };
+export { typo, REP, PLUS, ANC, TENTE, STADE, TEMPS, ORDRE, esc, nettoie, tente, porteChaude, optionsJours, lienAgenda, mail1, mail2, phraseRappel };

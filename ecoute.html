@@ -72,7 +72,6 @@ input:focus,textarea:focus{border-color:var(--or)}
 .passer{display:block;width:100%;background:none;border:0;color:var(--texte-doux);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-top:12px;padding:6px}
 .ecran .btn{margin-top:20px}
 #retour{margin:22px 0 0}
-.sans-mail{display:block;width:100%;background:none;border:0;color:var(--texte-doux);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-top:16px;padding:6px}
 .retour{background:none;border:0;color:var(--texte-doux);font:inherit;font-size:14px;cursor:pointer;padding:0;margin-bottom:14px}
 .tirage{display:none;border:1px solid rgba(201,162,39,.55);background:rgba(201,162,39,.07);border-radius:10px;padding:16px 16px 14px;margin:0 0 26px}
 .tirage .t{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--or);margin-bottom:6px}
@@ -261,19 +260,22 @@ footer a{font-size:14px;text-decoration:none;color:var(--texte-doux);margin-left
 
     <div class="champ" id="c-email">
       <p class="q" id="q-email" style="font-size:17px">Où je t&rsquo;envoie ton repère&nbsp;?</p>
-      <p class="aide" id="aide-email">Il s&rsquo;affiche tout de suite, et il part dans ta boîte mail pour que tu puisses le relire le jour où tu passes à l&rsquo;action.</p>
+      <p class="aide" id="aide-email">Il s&rsquo;affiche tout de suite, et il part dans ta boîte mail avec un bouton pour mettre ton premier pas dans ton agenda.</p>
       <div class="duo">
         <input type="text" id="prenom" name="prenom" placeholder="Ton prénom" autocomplete="given-name">
         <input type="email" id="email" name="email" placeholder="Ton adresse mail" autocomplete="email">
       </div>
-      <label class="coche"><input type="checkbox" id="accord" name="accord_messages" value="Oui"> <span>J&rsquo;accepte de recevoir d&rsquo;autres messages du Cartographe par mail.</span></label>
       <p class="err" id="err-email">Cette adresse ne semble pas valide.</p>
+      <label class="coche"><input type="checkbox" id="accord" name="accord_messages" value="Oui"> <span>J&rsquo;accepte de recevoir d&rsquo;autres messages du Cartographe par mail.</span></label>
+    </div>
+    <div class="champ" id="c-majeur">
+      <label class="coche" style="margin-top:0"><input type="checkbox" id="majeur" name="majeur" value="Oui"> <span>J&rsquo;ai 18 ans ou plus.</span></label>
+      <p class="err">Ce questionnaire est réservé aux personnes majeures.</p>
     </div>
 
     <button type="submit" class="btn">Recevoir mon repère</button>
-    <button type="button" class="sans-mail" id="sans-mail">Voir mon repère sans le recevoir par mail</button>
 
-    <p class="mention"><strong>Tes réponses restent entre nous.</strong> Ce questionnaire est mené par Xavier Bolbec, Le Cartographe. Tes réponses servent à te donner ton repère et à comprendre tes besoins. Elles sont conservées six mois puis supprimées. Ton adresse, si tu la laisses, sert à t&rsquo;envoyer ton repère, et d&rsquo;autres messages seulement si tu as coché la case. Chaque message comporte un lien de désinscription. Tu peux demander à tout moment l&rsquo;accès à tes réponses ou leur suppression à xavier.bolbec@gmail.com. Questionnaire réservé aux personnes majeures. <a href="/confidentialite" style="color:var(--texte-doux)">Confidentialité</a></p>
+    <p class="mention"><strong>Tes réponses restent entre nous.</strong> Ce questionnaire est mené par Xavier Bolbec, Le Cartographe. Tes réponses servent à te donner ton repère et à comprendre tes besoins. Elles sont conservées six mois puis supprimées. Ton adresse sert à t&rsquo;envoyer ton repère, et d&rsquo;autres messages seulement si tu as coché la case. Chaque message comporte un lien de désinscription. Tu peux demander à tout moment l&rsquo;accès à tes réponses ou leur suppression à xavier.bolbec@gmail.com. Questionnaire réservé aux personnes majeures. <a href="/confidentialite" style="color:var(--texte-doux)">Confidentialité</a></p>
     </div>
     <button type="button" class="retour" id="retour">‹ Question précédente</button>
   </form>
@@ -294,7 +296,7 @@ footer a{font-size:14px;text-decoration:none;color:var(--texte-doux);margin-left
 
 
 <script type="module">
-import { REP, PLUS, ANC, TENTE, STADE, TEMPS, esc, nettoie, tente, porteChaude, optionsJours } from '/ecoute-reperes.js';
+import { typo, REP, PLUS, ANC, TENTE, STADE, TEMPS, esc, nettoie, tente, porteChaude, optionsJours } from '/ecoute-reperes.js';
 {
 const f=document.getElementById('f');
 const res=document.getElementById('resultat');
@@ -311,9 +313,8 @@ const caseTirage=document.getElementById('participe');
 const TEXTES_MAIL={q:document.getElementById('q-email').innerHTML,aide:document.getElementById('aide-email').innerHTML};
 function majTirage(){
   const on=TIRAGE_OUVERT&&caseTirage.checked;
-  document.getElementById('aide-email').innerHTML=on?'Ton mail est obligatoire pour le tirage au sort : c&rsquo;est par mail que je préviens les gagnants. Tu reçois aussi ton repère.':TEXTES_MAIL.aide;
+  document.getElementById('aide-email').innerHTML=on?'Ton repère part dans ta boîte mail, et c&rsquo;est aussi par mail que je préviens les gagnants du tirage au sort.':TEXTES_MAIL.aide;
   document.getElementById('email').required=on;
-  document.getElementById('sans-mail').style.display=on?'none':'block';
 }
 if(TIRAGE_OUVERT){
   document.getElementById('bloc-tirage').style.display='block';
@@ -389,13 +390,12 @@ function resultat(d){
     h+='<a class="btn" href="/candidature?'+q2+'">Je réserve mon appel offert</a>';
   }
   h+='<p class="signe" style="margin-top:18px">Xavier</p></div>';
-  return h;
+  return typo(h);
 }
 
 function marque(id,ok){document.getElementById(id).classList.toggle('invalide',!ok);return ok;}
 
 // Une question par écran, passage automatique sur les réponses en un appui.
-let sansMail=false;
 const ecrans=[...f.querySelectorAll('.ecran')];
 let i=0;
 function montre(n){
@@ -421,7 +421,7 @@ f.querySelectorAll('.suivant').forEach(btn=>btn.addEventListener('click',()=>{
 document.getElementById('retour').addEventListener('click',()=>{if(i>0)montre(i-1);});
 let attente=null;
 f.addEventListener('change',e=>{
-  if(e.target.name==='blocage'){const P=PLUS[e.target.value];document.getElementById('lab-precis').textContent=P.q;document.getElementById('precis').placeholder=P.ph;}
+  if(e.target.name==='blocage'){const P=PLUS[e.target.value];document.getElementById('lab-precis').textContent=typo(P.q);document.getElementById('precis').placeholder=typo(P.ph);}
   const c=e.target.closest('.champ');if(c)c.classList.remove('invalide');
   const ec=e.target.closest('.ecran');
   if(ec&&ec.dataset.auto===e.target.name&&ec===ecrans[i]){clearTimeout(attente);attente=setTimeout(suivant,320);}
@@ -433,10 +433,6 @@ f.addEventListener('click',e=>{
   const ec=t.closest('.ecran');
   if(ec&&ec.dataset.auto===t.name&&ec===ecrans[i]){clearTimeout(attente);attente=setTimeout(suivant,320);}
 });
-document.getElementById('sans-mail').addEventListener('click',()=>{
-  sansMail=true; document.getElementById('email').value='';
-  f.requestSubmit(); sansMail=false;
-});
 montre(0);
 
 f.addEventListener('submit',e=>{
@@ -447,9 +443,10 @@ f.addEventListener('submit',e=>{
   let ok=true;
   if(!g('blocage')){montre(ecrans.indexOf(document.getElementById('c-blocage')));return;}
   if(document.getElementById('probleme').value.trim().length<2){montre(ecrans.indexOf(document.getElementById('c-probleme')));marque('c-probleme',false);return;}
-  document.getElementById('err-email').textContent=email?'Cette adresse ne semble pas valide.':(TIRAGE?'Ton mail est obligatoire pour participer au tirage au sort.':'Indique ton mail, ou choisis de voir ton repère sans le recevoir.');
+  document.getElementById('err-email').textContent=email?'Cette adresse ne semble pas valide.':'Indique ton mail : c’est là que part ton repère.';
   const mailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  ok=marque('c-email',sansMail?true:(!!email&&mailOk))&&ok;
+  ok=marque('c-email',!!email&&mailOk)&&ok;
+  ok=marque('c-majeur',document.getElementById('majeur').checked)&&ok;
   if(!ok){const p=f.querySelector('.invalide');if(p)p.scrollIntoView({behavior:'smooth',block:'center'});return;}
   donnees={
     prenom:document.getElementById('prenom').value.trim(),
@@ -480,7 +477,7 @@ f.addEventListener('submit',e=>{
     const px=nettoie(donnees.precis);donnees.eng_geste=PLUS[donnees.blocage].geste(px?px.charAt(0).toLowerCase()+px.slice(1):'');
     donnees.eng=q+' à '+heure+(ou?', '+ou:'')+' : '+donnees.eng_geste;
     donnees.eng_date=iso; donnees.eng_heure=/^\d{2}:\d{2}/.test(hm)?hm.slice(0,5):'19:00'; donnees.eng_lieu=ou;
-    document.getElementById('eng-texte').innerHTML='C&rsquo;est noté : <b>« '+esc(donnees.eng)+' »</b>.'+(donnees.email?' Il part dans ton mail, avec un bouton pour l&rsquo;ajouter à ton agenda.':' Note-le dans ton agenda maintenant, avec une alarme.');
+    document.getElementById('eng-texte').innerHTML='C&rsquo;est noté : <b>« '+esc(typo(donnees.eng))+' »</b>.'+(donnees.email?' Il part dans ton mail, avec un bouton pour l&rsquo;ajouter à ton agenda.':' Note-le dans ton agenda maintenant, avec une alarme.');
     document.getElementById('engagement').style.display='block';
     document.getElementById('engage').style.display='none';
     // Engagement enregistré dans Netlify (formulaire « je-t-ecoute-engagement »), pour que Xavier le voie.
