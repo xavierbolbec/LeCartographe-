@@ -131,8 +131,8 @@
     <h2 class="q" id="l-e6" tabindex="-1">Combien de temps peux-tu y consacrer chaque semaine&nbsp;?</h2>
     <p class="hint">Le temps réel, pas celui que tu aimerais avoir.</p>
     <div role="radiogroup" aria-labelledby="l-e6">
-     <label class="opt"><input type="radio" name="heures" value="Moins de 2 h">Moins de 2 heures</label>
-     <label class="opt"><input type="radio" name="heures" value="2 à 5 h">De 2 à 5 heures</label>
+     <label class="opt"><input type="radio" name="heures" value="Moins de 3 h">Moins de 3 heures</label>
+     <label class="opt"><input type="radio" name="heures" value="3 à 5 h">De 3 à 5 heures</label>
      <label class="opt"><input type="radio" name="heures" value="5 à 10 h">De 5 à 10 heures</label>
      <label class="opt"><input type="radio" name="heures" value="Plus de 10 h">Plus de 10 heures</label>
     </div>
@@ -192,7 +192,7 @@ const qs = new URLSearchParams(location.search);
 let repris = null; try { repris = JSON.parse(sessionStorage.getItem('ecoute') || 'null'); } catch (e) {}
 const TAB = { stade:{idee:'Une idée',commence:'Commencé, rien de lancé',lance:'Lancé, ne décolle pas',plusieurs:'Plusieurs idées'},
   duree:{m6:'Moins de 6 mois',a1:'De 6 mois à 1 an',a3:'De 1 à 3 ans',p3:'Plus de 3 ans'},
-  temps:{m2:'Moins de 2 h',h5:'2 à 5 h',h10:'5 à 10 h',p10:'Plus de 10 h'} };
+  temps:{m3:'Moins de 3 h',h35:'3 à 5 h',h10:'5 à 10 h',p10:'Plus de 10 h'} };
 function coche(n, v){ if (v) form.querySelectorAll('[name="' + n + '"]').forEach(x => { x.checked = x.value === v; }); }
 if (repris) {
   form.projet.value = repris.projet || ''; form.objectif_30_jours.value = repris.objectif || '';
@@ -250,10 +250,10 @@ form.addEventListener('submit', async (ev) => {
   const ok = await envoie(new FormData(form));
   envoiEnCours = false; btn.disabled = false; btn.textContent = libelle;
   if (!ok) { erreur('Tes réponses ne sont pas parties, sans doute à cause de la connexion. Elles sont toujours là : appuie de nouveau sur le bouton.'); return; }
-  const peu = val('heures') === 'Moins de 2 h', non = val('investir') === "Pas pour l'instant";
+  const peu = val('heures') === 'Moins de 3 h', non = val('investir') === "Pas pour l'instant";
   if (peu || non) {
     $('pas-texte').textContent = peu
-      ? 'Un accompagnement de 30 jours demande au moins 2 heures par semaine. En dessous, tu n\u2019aurais pas le temps de faire ta part, et je préfère te le dire franchement plutôt que de te faire perdre un appel.'
+      ? 'Lancer un projet en 30 jours demande 4 à 5 heures par semaine, et 3 au minimum. En dessous, tu n\u2019aurais pas le temps de faire ta part, et je préfère te le dire franchement plutôt que de te faire perdre un appel.'
       : 'Tu me dis que ce n\u2019est pas le moment de te faire accompagner. C\u2019est noté, et je préfère ça à un appel qui te ferait perdre ton temps.';
     if (repris) $('pas-lien').textContent = 'En attendant, reprends le premier pas que « Je t\u2019écoute » t\u2019a donné. C\u2019est lui qui compte maintenant.';
     form.classList.add('hidden'); document.querySelector('.inner > header').classList.add('hidden'); $('pas').classList.remove('hidden');

@@ -89,8 +89,8 @@ var STADE={
  lance:"Ton projet existe, mais il ne décolle pas. Souvent, il lui manque une proposition claire, montrée à assez de personnes.",
  plusieurs:"Tu as plusieurs idées et tu n'as pas encore choisi. Tant que le choix n'est pas fait, chacune avance un peu et aucune n'arrive au bout."};
 var TEMPS={
- m2:"Moins de 2 heures par semaine : c'est peu, mais assez pour un premier pas. Garde ton repère petit, et protège ton créneau comme un rendez-vous.",
- h5:"De 2 à 5 heures par semaine : de quoi faire avancer un projet pour de bon, à condition de les mettre sur une seule priorité.",
+ m3:"Moins de 3 heures par semaine : c'est peu pour lancer un projet, mais assez pour un premier pas. Garde ton repère petit, et protège ton créneau comme un rendez-vous.",
+ h35:"De 3 à 5 heures par semaine : de quoi faire avancer un projet pour de bon, à condition de les mettre sur une seule priorité.",
  h10:"De 5 à 10 heures par semaine : c'est un vrai rythme. Le risque, c'est de le remplir d'actions que personne ne voit.",
  p10:"Plus de 10 heures par semaine : tu as le temps. Ce qui manque le plus souvent, c'est l'ordre des actions."};
 var JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
@@ -128,7 +128,7 @@ function typo(s){return String(s).replace(/([A-Za-zÀ-ÿ])'(?=[A-Za-zÀ-ÿ])/g,"
 function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function nettoie(s){s=String(s||"").trim().replace(/\s+/g," ");return s.replace(/[.!…\s]+$/,"");}
 function tente(e){for(var i=0;i<ORDRE.length;i++){if(e.indexOf(ORDRE[i])>-1)return ORDRE[i];}return null;}
-function porteChaude(d){return d.poids>=7 && d.temps!=="m2" && (d.duree==="a3"||d.duree==="p3"||d.essais.indexOf("payant")>-1||d.stade==="commence"||d.stade==="lance");}
+function porteChaude(d){return d.poids>=7 && d.temps!=="m3" && (d.duree==="a3"||d.duree==="p3"||d.essais.indexOf("payant")>-1||d.stade==="commence"||d.stade==="lance");}
 /* ---------- Mails (mêmes styles en ligne que les mails déjà envoyés) ---------- */
 var F_SERIF="font-family:Lora,Georgia,serif;", F_SANS="font-family:Poppins,Arial,sans-serif;";
 function cadre(contenu,pied){
@@ -172,7 +172,7 @@ function mail1(d){
   if(nettoie(d.changement))c+=paraSerif("Dans 30 jours, tu aimerais : <span style=\"color:#C9A227;font-style:italic;\">"+esc(nettoie(d.changement))+"</span>. C'est ta ligne d'arrivée. Ton premier pas en est le début.","padding-top:22px;");
   if(d.accord)c+=para("Dans sept jours, je t'écris pour savoir où tu en es.","padding-top:20px;color:#A9B8CA;font-size:16px;");
   c+='<div style="border-top:1px solid rgba(201,162,39,.4);margin:28px 0 20px;font-size:0;line-height:0;">&nbsp;</div>';
-  if(d.temps!=='m2'){
+  if(d.temps!=='m3'){
   c+='<div style="text-align:center">'+sur('Si tu veux aller plus loin')+para("Si tu veux être accompagné pour lancer ton projet, on peut en parler lors d'un appel de 30 minutes, offert et sans engagement.","text-align:center;")+
      '<a href="https://lecartographe.netlify.app/" style="display:inline-block;margin-top:14px;background:#C9A227;color:#0E1B2E;'+F_SANS+'font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:15px 22px;border-radius:4px;">Découvrir l\'accompagnement</a></div>';
   }

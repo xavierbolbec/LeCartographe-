@@ -191,8 +191,8 @@ footer a{font-size:14px;text-decoration:none;color:var(--texte-doux);margin-left
       <p class="q">Combien de temps peux-tu y consacrer chaque semaine&nbsp;?</p>
       <p class="aide">Le temps réel, pas celui que tu aimerais avoir.</p>
       <div class="choix">
-        <label><input type="radio" name="temps" value="m2"> Moins de 2 heures</label>
-        <label><input type="radio" name="temps" value="h5"> De 2 à 5 heures</label>
+        <label><input type="radio" name="temps" value="m3"> Moins de 3 heures</label>
+        <label><input type="radio" name="temps" value="h35"> De 3 à 5 heures</label>
         <label><input type="radio" name="temps" value="h10"> De 5 à 10 heures</label>
         <label><input type="radio" name="temps" value="p10"> Plus de 10 heures</label>
       </div>
@@ -381,9 +381,9 @@ function resultat(d){
     h+='<div class="duo" style="margin-top:14px"><input type="email" id="email2" placeholder="Ton adresse mail" autocomplete="email" aria-label="Adresse mail"></div>';
     h+='<button class="btn" type="button" id="recevoir">Recevoir mon repère</button><p class="inscrit" id="etat2"></p>';
   }
-  if(d.temps==='m2'){
-    // Moins de 2 h par semaine : le formulaire de candidature écarte ce cas, on ne l'y envoie pas.
-    h+='</div><div class="pan centre">'+sep()+'<p class="sur">Et ensuite</p><h2>Commence par ce premier pas.</h2><p class="intro">Un accompagnement de 30 jours demande au moins 2 heures par semaine. Fais d&rsquo;abord ce premier pas : s&rsquo;il tient, ton projet te dira vite s&rsquo;il mérite plus de temps. Ce jour-là, on pourra en parler.</p>';
+  if(d.temps==='m3'){
+    // Moins de 3 h par semaine : le formulaire de candidature écarte ce cas, on ne l'y envoie pas.
+    h+='</div><div class="pan centre">'+sep()+'<p class="sur">Et ensuite</p><h2>Commence par ce premier pas.</h2><p class="intro">Lancer un projet en 30 jours demande 4 à 5 heures par semaine, et 3 au minimum. Fais d&rsquo;abord ce premier pas : s&rsquo;il tient, ton projet te dira vite s&rsquo;il mérite plus de temps. Ce jour-là, on pourra en parler.</p>';
   }else if(!porteChaude(d)){
     const q2=new URLSearchParams({prenom:d.prenom||'',email:d.email||''}).toString();
     h+='</div><div class="pan centre">'+sep()+'<p class="sur">Et maintenant</p><h2>On regarde ton projet ensemble&nbsp;?</h2><p class="intro">Si tu veux aller plus loin que ce premier pas, parlons-en. En 30 minutes, offertes et sans engagement, on regarde ton projet et on voit s&rsquo;il peut être lancé dans les 30 prochains jours.</p>';

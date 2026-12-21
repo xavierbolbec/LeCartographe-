@@ -7,7 +7,9 @@ const NOM_LISTE = "Je t'écoute";
 const ATTRIBUTS = ['ECOUTE_REPERE', 'ECOUTE_RAPPEL', 'ECOUTE_RELANCE', 'ECOUTE_DATE'];
 const DUREES = ['m6', 'a1', 'a3', 'p3'];
 const STADES = ['idee', 'commence', 'lance', 'plusieurs'];
-const TEMPSL = ['m2', 'h5', 'h10', 'p10'];
+const TEMPSL = ['m3', 'h35', 'h10', 'p10'];
+// Anciennes valeurs (seuil de 2 h), encore possibles depuis une page gardée en cache.
+const TEMPS_ANCIEN = { m2: 'm3', h5: 'h35' };
 const ESSAIS = ['rien', 'entourage', 'temps', 'gratuit', 'payant', 'autre'];
 
 let listeId = null;
@@ -65,7 +67,7 @@ export default async (req) => {
     essais: Array.isArray(b.essais) ? b.essais.filter((e) => ESSAIS.includes(e)) : [],
     poids: parseInt(b.poids, 10) || 0,
     stade: STADES.includes(b.stade) ? b.stade : '',
-    temps: TEMPSL.includes(b.temps) ? b.temps : '',
+    temps: TEMPSL.includes(TEMPS_ANCIEN[b.temps] || b.temps) ? (TEMPS_ANCIEN[b.temps] || b.temps) : '',
     eng_date: /^\d{4}-\d{2}-\d{2}$/.test(String(b.eng_date || '')) ? b.eng_date : '',
     eng_heure: /^\d{2}:\d{2}$/.test(String(b.eng_heure || '')) ? b.eng_heure : '',
     eng_lieu: String(b.eng_lieu || '').slice(0, 120),
