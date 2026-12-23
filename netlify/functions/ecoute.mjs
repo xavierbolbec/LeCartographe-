@@ -1,8 +1,10 @@
 // Je t'écoute : envoie le mail 1 (le repère) et, si la case d'accord est cochée,
 // range la personne dans la liste Brevo « Je t'écoute » pour la relance à sept jours.
-import { REP, nettoie, mail1, mailEngagement, phraseRappel } from '../../ecoute-reperes.js';
+import { REP, nettoie, mail1, mailEngagement, mailAvis, phraseRappel } from '../../ecoute-reperes.js';
 
 const XAVIER = 'xavier.bolbec@gmail.com';
+// Tirage au sort 2027 : du 21 décembre 2026 au 5 janvier 2027 inclus, heure de Guadeloupe.
+const tirageOuvert = (t = Date.now()) => t >= Date.UTC(2026, 11, 21, 4) && t < Date.UTC(2027, 0, 6, 4);
 const NOM_LISTE = "Je t'écoute";
 const ATTRIBUTS = ['ECOUTE_REPERE', 'ECOUTE_RAPPEL', 'ECOUTE_RELANCE', 'ECOUTE_DATE'];
 const DUREES = ['m6', 'a1', 'a3', 'p3'];
@@ -71,7 +73,9 @@ export default async (req) => {
     eng_date: /^\d{4}-\d{2}-\d{2}$/.test(String(b.eng_date || '')) ? b.eng_date : '',
     eng_heure: /^\d{2}:\d{2}$/.test(String(b.eng_heure || '')) ? b.eng_heure : '',
     eng_lieu: String(b.eng_lieu || '').slice(0, 120),
-    eng_geste: String(b.eng_geste || '').slice(0, 300)
+    eng_geste: String(b.eng_geste || '').slice(0, 300),
+    tirage: b.tirage === true && tirageOuvert(),
+    source: String(b.source || '').replace(/[^a-z0-9-]/g, '').slice(0, 20)
   };
 
   // Mail 1 : le repère, envoyé dès que la personne valide. Second appel, facultatif : le mail du rendez-vous.
@@ -86,6 +90,22 @@ export default async (req) => {
     tags: [rdv ? 'ecoute-rendez-vous' : 'ecoute-repere']
   });
   if (!envoi.ok) console.error((rdv ? 'Mail rendez-vous ' : 'Mail 1 ') + envoi.status + ' : ' + envoi.texte);
+
+  // Avis à Xavier : un par réponse, après l'envoi réussi du repère (sinon la page réessaie et l'avis partirait en double).
+  if (envoi.ok && !rdv) {
+    for (let k = 0; k < 2; k++) {
+      const avis = await api(cle, '/smtp/email', 'POST', {
+        sender: { name: 'Je t’écoute · Le Cartographe', email: XAVIER },
+        to: [{ email: XAVIER }],
+        replyTo: { email, ...(d.prenom ? { name: d.prenom } : {}) },
+        subject: `${d.tirage ? 'Tirage 2027' : 'Je t’écoute'} : ${d.prenom || email}`.replace(/[\r\n]+/g, ' '),
+        htmlContent: mailAvis(d),
+        tags: ['ecoute-avis']
+      }).catch((e) => ({ ok: false, status: 0, texte: String(e) }));
+      if (avis.ok) break;
+      console.error('Avis ' + avis.status + ' : ' + avis.texte);
+    }
+  }
 
   // Liste « Je t'écoute » : seulement avec la case d'accord.
   if (d.accord) {

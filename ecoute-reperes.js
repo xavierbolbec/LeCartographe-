@@ -208,6 +208,18 @@ function mailEngagement(d){
   c+=titreBleu('Comment tu sauras que c\'est fait')+para(PLUS[d.blocage].signe);
   return typo(cadre(c,"Tu reçois ce mail parce que tu as choisi un jour et une heure sur lecartographe.netlify.app/ecoute."));
 }
+// Mail interne pour Xavier : une trace de chaque réponse, indépendante du tri des indésirables de Netlify.
+var DIT={stade:{idee:"Une idée",commence:"Commencé, rien de lancé",lance:"Lancé, ne décolle pas",plusieurs:"Plusieurs idées"},
+ duree:{m6:"Moins de 6 mois",a1:"6 mois à 1 an",a3:"1 à 3 ans",p3:"Plus de 3 ans"},
+ temps:{m3:"Moins de 3 h",h35:"3 à 5 h",h10:"5 à 10 h",p10:"Plus de 10 h"},
+ essais:{rien:"rien",entourage:"en parler autour",temps:"attendre",gratuit:"contenus gratuits",payant:"formation ou accompagnement payant",autre:"autre"}};
+function mailAvis(d){
+  var L=[["Participe au tirage",d.tirage?"OUI":"non"],["Prénom",d.prenom],["Mail",d.email],["Projet",nettoie(d.probleme)],["Repère",REP[d.blocage].nom],["Précision",nettoie(d.precis)],
+    ["Dans 30 jours",nettoie(d.changement)],["Où il en est",DIT.stade[d.stade]],["Depuis",DIT.duree[d.duree]],["Temps par semaine",DIT.temps[d.temps]],
+    ["Importance",d.poids?d.poids+" sur 10":""],["Déjà essayé",(d.essais||[]).map(function(e){return DIT.essais[e];}).join(", ")],["Accepte d'autres messages",d.accord?"oui":"non"],["Provenance",d.source]];
+  return '<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#0E1B2E">'+L.map(function(l){return '<p style="margin:0 0 10px"><b>'+l[0]+' :</b> '+(esc(l[1])||'non précisé')+'</p>';}).join('')+
+    '<p style="margin:18px 0 0;font-size:14px;color:#55606e">Répondre à ce mail écrit directement à la personne. À supprimer au bout de six mois.</p></div>';
+}
 function mail2(d){
   var r=REP[d.blocage], c="";
   c+=etoile();
@@ -227,4 +239,4 @@ function mail2(d){
 function phraseRappel(d){
   return typo(d.eng ? "tu avais prévu : « "+nettoie(d.eng)+" »." : "ton premier repère était de "+REP[d.blocage].rappel+".");
 }
-export { situation, accorde, mailEngagement, typo, REP, PLUS, ANC, TENTE, STADE, TEMPS, ORDRE, esc, nettoie, tente, porteChaude, optionsJours, lienAgenda, mail1, mail2, phraseRappel };
+export { situation, accorde, mailEngagement, mailAvis, typo, REP, PLUS, ANC, TENTE, STADE, TEMPS, ORDRE, esc, nettoie, tente, porteChaude, optionsJours, lienAgenda, mail1, mail2, phraseRappel };
