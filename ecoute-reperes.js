@@ -121,6 +121,26 @@ var TENTE={
  entourage:"Tu en as parlé autour de toi. Tes proches te veulent du bien, mais ils te connaissent trop pour te bousculer.",
  temps:"Tu as attendu le bon moment. Il n'est pas venu tout seul, et c'est déjà une information.",
  rien:"Tu n'as encore rien tenté. Le premier pas ci-dessous sera donc le premier."};
+// Projet déjà lancé : l'ancienneté se dit autrement, sinon elle contredit « Ton projet existe ».
+var ANC_LANCE={
+ m6:"Tu y penses depuis peu, et il est déjà lancé. C'est le bon moment pour ajuster, pendant que tout est encore facile à changer.",
+ a1:"Tu y penses depuis plusieurs mois. C'est assez pour repérer ce qui a marché, même un peu, et repartir de là.",
+ a3:"Plus d'un an que tu y penses. Ce qui te coûterait le plus maintenant, c'est de continuer pareil en espérant un autre résultat.",
+ p3:"Plus de trois ans que tu y penses, et il existe : tu es allé plus loin qu'une idée. C'est sans doute la façon de faire qui est à changer, plus que l'effort."};
+// « Rien pour l'instant » alors que le projet est commencé ou lancé : rien tenté pour débloquer la suite, pas « rien fait ».
+var RIEN_AVANCE="Tu as déjà fait une partie du chemin, mais tu n'as encore rien essayé pour débloquer la suite. Ton premier pas sert à ça.";
+// Phrases de « Là où tu en es », accordées entre elles. Lues par la page et par le mail.
+function situation(d){
+  var t=tente(d.essais||[]), avance=d.stade==="commence"||d.stade==="lance";
+  return [d.stade&&STADE[d.stade], d.duree&&(d.stade==="lance"?ANC_LANCE:ANC)[d.duree],
+    t&&(t==="rien"&&avance?RIEN_AVANCE:TENTE[t]), d.temps&&TEMPS[d.temps]].filter(Boolean);
+}
+// Un projet déjà lancé n'a plus à « commencer ».
+function accorde(s,d){
+  if(d.stade!=="lance")return s;
+  return s.replace("ce qui manque vraiment pour commencer","ce qui manque vraiment pour avancer").replace("quand ce sera lancé","quand ça marchera")
+    .replace("Commencer petit sans trouver ça ridicule","Avancer par petites étapes sans trouver ça ridicule").replace("si quelqu'un a déjà commencé sans ça","si quelqu'un a déjà avancé sans ça");
+}
 var ORDRE=["payant","gratuit","entourage","temps","rien"];
 
 // Apostrophes typographiques dans tout texte affiché (entre deux lettres seulement, le code n'est pas touché).
@@ -148,7 +168,7 @@ function para(t,extra){return '<div style="'+F_SANS+'font-size:17px;line-height:
 function paraSerif(t,extra){return '<div style="'+F_SERIF+'font-size:18px;line-height:1.6;color:#F2E6CE;'+(extra||'')+'">'+t+'</div>';}
 
 function mail1(d){
-  var r=REP[d.blocage], t=tente(d.essais), c="";
+  var r=REP[d.blocage], c="";
   c+=etoile();
   c+='<div style="text-align:center">'+sur('Ton premier repère')+'<div style="'+F_SERIF+'font-weight:500;font-size:27px;line-height:1.2;color:#F2E6CE;padding-bottom:14px;">'+(d.prenom?esc(d.prenom)+',':'Bonjour,')+'</div></div>';
   c+=para("Tu as pris deux minutes pour me parler de ton projet. Voici ton repère. Garde ce mail, tu en auras besoin dans quelques jours.");
@@ -160,15 +180,15 @@ function mail1(d){
   c+=titreBleu('La cause')+para(r.cause);
   var P=PLUS[d.blocage], x=esc(nettoie(d.precis));
   c+=titreBleu('Une hypothèse, à toi de voir')+para(P.dis+" Si ce n'est pas ton cas, ignore cette ligne.");
-  var lignes=[d.stade&&STADE[d.stade],d.duree&&ANC[d.duree],t&&TENTE[t],d.temps&&TEMPS[d.temps]].filter(Boolean);
+  var lignes=situation(d);
   if(lignes.length){c+='<div style="border-left:2px solid #4EC3E8;padding:2px 0 2px 16px;margin:22px 0 0;">'+lignes.map(function(l,i){return paraSerif(l,i?'padding-top:10px;':'');}).join('')+'</div>';}
-  c+='<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 6px;"><tr><td style="border:1px solid #C9A227;border-radius:6px;padding:22px 18px;background:#182B45;">'+sur('Ton premier repère, cette semaine')+paraSerif(P.act(x),'font-size:19px;')+(d.eng?para('Ton engagement : <span style="color:#C9A227;">« '+esc(d.eng)+' »</span>.','padding-top:14px;'):'')+'</td></tr></table>';
-  c+=titreBleu('Le piège de cette semaine')+para(P.piege);
+  c+='<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 6px;"><tr><td style="border:1px solid #C9A227;border-radius:6px;padding:22px 18px;background:#182B45;">'+sur('Ton premier repère, cette semaine')+paraSerif(accorde(P.act(x),d),'font-size:19px;')+(d.eng?para('Ton engagement : <span style="color:#C9A227;">« '+esc(d.eng)+' »</span>.','padding-top:14px;'):'')+'</td></tr></table>';
+  c+=titreBleu('Le piège de cette semaine')+para(accorde(P.piege,d));
   c+=titreBleu('Comment tu sauras que c\'est fait')+para(P.signe);
   var lien=d.eng?lienAgenda(d):"";
   if(lien)c+=para("Si ce n'est pas déjà fait, mets-le dans ton agenda maintenant, avec une alarme.","padding-top:14px;")+'<div style="padding-top:12px;"><a href="'+esc(lien)+'" style="display:inline-block;border:1px solid #C9A227;color:#F2E6CE;'+F_SANS+'font-size:15px;font-weight:500;text-decoration:none;padding:12px 18px;border-radius:4px;">Ajouter à mon agenda</a></div>';
   else c+=para(d.eng?"Mets-le dans ton agenda maintenant, avec une alarme.":"Avant de fermer ce mail, ouvre ton agenda et note le moment où tu vas le faire. Un repère sans date reste une bonne intention.","padding-top:14px;");
-  c+=titreBleu('Ce qui viendra ensuite')+para(r.ensuite);
+  c+=titreBleu('Ce qui viendra ensuite')+para(accorde(r.ensuite,d));
   if(nettoie(d.changement))c+=paraSerif("Dans 30 jours, tu aimerais : <span style=\"color:#C9A227;font-style:italic;\">"+esc(nettoie(d.changement))+"</span>. C'est ta ligne d'arrivée. Ton premier pas en est le début.","padding-top:22px;");
   if(d.accord)c+=para("Dans sept jours, je t'écris pour savoir où tu en es.","padding-top:20px;color:#A9B8CA;font-size:16px;");
   c+='<div style="border-top:1px solid rgba(201,162,39,.4);margin:28px 0 20px;font-size:0;line-height:0;">&nbsp;</div>';
@@ -176,7 +196,17 @@ function mail1(d){
   c+='<div style="text-align:center">'+sur('Si tu veux aller plus loin')+para("Si tu veux être accompagné pour lancer ton projet, on peut en parler lors d'un appel de 30 minutes, offert et sans engagement.","text-align:center;")+
      '<a href="https://lecartographe.netlify.app/" style="display:inline-block;margin-top:14px;background:#C9A227;color:#0E1B2E;'+F_SANS+'font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:15px 22px;border-radius:4px;">Découvrir l\'accompagnement</a></div>';
   }
-  return typo(cadre(c,"Tu reçois ce mail parce que tu as demandé ton repère sur lecartographe.netlify.app/ecoute."+(d.accord?"":"<br>Tu ne recevras rien d'autre de ma part.")));
+  return typo(cadre(c,"Tu reçois ce mail parce que tu as demandé ton repère sur lecartographe.netlify.app/ecoute."+(d.accord?"":"<br>Tu ne recevras rien d'autre de ma part, sauf ton rendez-vous si tu choisis un jour et une heure sur la page.")));
+}
+// Mail du rendez-vous : envoyé seulement si la personne s'engage sur un jour et une heure.
+function mailEngagement(d){
+  var lien=lienAgenda(d), c=etoile();
+  c+='<div style="text-align:center">'+sur('Ton rendez-vous')+'<div style="'+F_SERIF+'font-weight:500;font-size:27px;line-height:1.2;color:#F2E6CE;padding-bottom:16px;">'+(d.prenom?esc(d.prenom)+', c\'est noté.':'C\'est noté.')+'</div></div>';
+  c+=paraSerif('<span style="color:#C9A227;">« '+esc(d.eng)+' »</span>.','font-size:19px;text-align:center;');
+  if(lien)c+='<div style="text-align:center;padding-top:20px;"><a href="'+esc(lien)+'" style="display:inline-block;background:#C9A227;color:#0E1B2E;'+F_SANS+'font-size:15px;font-weight:600;text-decoration:none;padding:15px 22px;border-radius:4px;">Ajouter à mon agenda</a></div>';
+  c+=para("Mets-le dans ton agenda maintenant, avec une alarme.","padding-top:20px;text-align:center;");
+  c+=titreBleu('Comment tu sauras que c\'est fait')+para(PLUS[d.blocage].signe);
+  return typo(cadre(c,"Tu reçois ce mail parce que tu as choisi un jour et une heure sur lecartographe.netlify.app/ecoute."));
 }
 function mail2(d){
   var r=REP[d.blocage], c="";
@@ -197,4 +227,4 @@ function mail2(d){
 function phraseRappel(d){
   return typo(d.eng ? "tu avais prévu : « "+nettoie(d.eng)+" »." : "ton premier repère était de "+REP[d.blocage].rappel+".");
 }
-export { typo, REP, PLUS, ANC, TENTE, STADE, TEMPS, ORDRE, esc, nettoie, tente, porteChaude, optionsJours, lienAgenda, mail1, mail2, phraseRappel };
+export { situation, accorde, mailEngagement, typo, REP, PLUS, ANC, TENTE, STADE, TEMPS, ORDRE, esc, nettoie, tente, porteChaude, optionsJours, lienAgenda, mail1, mail2, phraseRappel };

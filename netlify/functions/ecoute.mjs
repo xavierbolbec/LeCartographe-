@@ -1,6 +1,6 @@
 // Je t'écoute : envoie le mail 1 (le repère) et, si la case d'accord est cochée,
 // range la personne dans la liste Brevo « Je t'écoute » pour la relance à sept jours.
-import { REP, nettoie, mail1, phraseRappel } from '../../ecoute-reperes.js';
+import { REP, nettoie, mail1, mailEngagement, phraseRappel } from '../../ecoute-reperes.js';
 
 const XAVIER = 'xavier.bolbec@gmail.com';
 const NOM_LISTE = "Je t'écoute";
@@ -74,16 +74,18 @@ export default async (req) => {
     eng_geste: String(b.eng_geste || '').slice(0, 300)
   };
 
-  // Mail 1 : le repère, demandé par la personne, envoyé dans tous les cas.
+  // Mail 1 : le repère, envoyé dès que la personne valide. Second appel, facultatif : le mail du rendez-vous.
+  const rdv = b.type === 'engagement';
+  if (rdv && (!d.eng || !d.eng_date)) return new Response('{}', { status: 400 });
   const envoi = await api(cle, '/smtp/email', 'POST', {
     sender: { name: 'Xavier · Le Cartographe', email: XAVIER },
     to: [{ email, ...(d.prenom ? { name: d.prenom } : {}) }],
     replyTo: { email: XAVIER, name: 'Xavier Bolbec' },
-    subject: d.prenom ? `Ton premier repère, ${d.prenom}` : 'Ton premier repère',
-    htmlContent: mail1(d),
-    tags: ['ecoute-repere']
+    subject: rdv ? 'Ton rendez-vous avec ton projet' : d.prenom ? `Ton premier repère, ${d.prenom}` : 'Ton premier repère',
+    htmlContent: rdv ? mailEngagement(d) : mail1(d),
+    tags: [rdv ? 'ecoute-rendez-vous' : 'ecoute-repere']
   });
-  if (!envoi.ok) console.error('Mail 1 ' + envoi.status + ' : ' + envoi.texte);
+  if (!envoi.ok) console.error((rdv ? 'Mail rendez-vous ' : 'Mail 1 ') + envoi.status + ' : ' + envoi.texte);
 
   // Liste « Je t'écoute » : seulement avec la case d'accord.
   if (d.accord) {
