@@ -95,7 +95,7 @@ var TEMPS={
  p10:"Plus de 10 heures par semaine : tu as le temps. Ce qui manque le plus souvent, c'est l'ordre des actions."};
 var JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 function deux(n){return (n<10?"0":"")+n;}
-function optionsJours(){var o="",d=new Date();for(var i=0;i<8;i++){var t=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);var val=JOURS[t.getDay()]+" "+t.getDate()+" "+MOIS[t.getMonth()];var iso=t.getFullYear()+"-"+deux(t.getMonth()+1)+"-"+deux(t.getDate());var lib=(i===0?"Aujourd'hui, ":i===1?"Demain, ":"")+val;o+='<option value="'+val+'" data-iso="'+iso+'">'+lib+'</option>';}return o;}
+function optionsJours(){var o="",d=new Date();for(var i=0;i<8;i++){var t=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);var val=JOURS[t.getDay()]+" "+t.getDate()+" "+MOIS[t.getMonth()];var iso=t.getFullYear()+"-"+deux(t.getMonth()+1)+"-"+deux(t.getDate());var lib=i<2?(i?"Demain, ":"Aujourd'hui, ")+t.getDate()+" "+MOIS[t.getMonth()]:val;o+='<option value="'+val+'" data-iso="'+iso+'">'+lib+'</option>';}return o;}
 /* ---------- Agenda : l'engagement devient un vrai rendez-vous, à l'heure locale de la personne ---------- */
 // d.eng_date "AAAA-MM-JJ", d.eng_heure "HH:MM", d.eng_lieu, d.eng_geste. Durée : 30 minutes. Rappel : 15 minutes avant.
 function bornesAgenda(d){
@@ -120,7 +120,7 @@ var TENTE={
  gratuit:"Tu as lu, regardé, écouté. Ce n'est pas l'information qui te manque.",
  entourage:"Tu en as parlé autour de toi. Tes proches te veulent du bien, mais ils te connaissent trop pour te bousculer.",
  temps:"Tu as attendu le bon moment. Il n'est pas venu tout seul, et c'est déjà une information.",
- rien:"Tu n'as encore rien tenté. Le premier pas ci-dessous sera donc le premier."};
+ rien:"Tu n'as encore rien tenté : ton pas de cette semaine sera donc le premier."};
 // Projet déjà lancé : l'ancienneté se dit autrement, sinon elle contredit « Ton projet existe ».
 var ANC_LANCE={
  m6:"Tu y penses depuis peu, et il est déjà lancé. C'est le bon moment pour ajuster, pendant que tout est encore facile à changer.",
