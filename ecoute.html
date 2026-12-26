@@ -344,6 +344,12 @@ const f=document.getElementById('f');
 const res=document.getElementById('resultat');
 const URL_FN='/.netlify/functions/ecoute';
 let donnees=null;
+// Comptage anonyme : quel écran est atteint, une fois par visite. Ni réponse, ni identifiant, rien sur l'appareil. ?test=1 : visite non comptée.
+const vus=new Set(), COMPTE=!navigator.webdriver&&location.hostname==='lecartographe.netlify.app'&&!new URLSearchParams(location.search).has('test');
+function etapeVue(e){
+  if(!COMPTE||vus.has(e))return; vus.add(e);
+  try{fetch('/.netlify/functions/suivi',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({etape:e})}).catch(()=>{});}catch(x){}
+}
 // Provenance (ex. ?src=2027 pour le tirage au sort), enregistrée avec les réponses dans Netlify.
 const SOURCE=(new URLSearchParams(location.search).get('src')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20);
 document.getElementById('source_champ').value=SOURCE;
@@ -454,6 +460,7 @@ const ecrans=[...f.querySelectorAll('.ecran')];
 let i=0;
 function montre(n){
   ecrans[i].classList.remove('actif'); i=n; ecrans[i].classList.add('actif');
+  etapeVue('e'+i);
   document.getElementById('accueil').style.display=i===0?'block':'none';
   document.getElementById('retour').style.display=i===0?'none':'block';
   // Progression : avance plus vite au début (questions en un appui), jamais truquée sur le nombre d'écrans.
@@ -501,7 +508,7 @@ f.addEventListener('submit',e=>{
   const mailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   ok=marque('c-email',!!email&&mailOk)&&ok;
   ok=marque('c-majeur',document.getElementById('majeur').checked)&&ok;
-  if(!ok){const p=f.querySelector('.invalide');if(p)p.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  if(!ok){etapeVue('refus');const p=f.querySelector('.invalide');if(p)p.scrollIntoView({behavior:'smooth',block:'center'});return;}
   donnees={
     prenom:document.getElementById('prenom').value.trim(),
     probleme:document.getElementById('probleme').value,
@@ -521,11 +528,14 @@ f.addEventListener('submit',e=>{
   paquet=new URLSearchParams(new FormData(f)).toString();
 
   res.innerHTML=resultat(donnees);
+  etapeVue('repere');
+  res.querySelectorAll('a[href="/candidature"]').forEach(a=>a.addEventListener('click',()=>etapeVue('appel')));
   toutEnvoyer();
   document.getElementById('formulaire').style.display='none';
   res.style.display='block';
 
   document.getElementById('engager').addEventListener('click',()=>{
+    etapeVue('engage');
     const q=document.getElementById('quand').value, hm=document.getElementById('heure').value||'19:00', ou=(v=>v?v.charAt(0).toLowerCase()+v.slice(1):'')(nettoie(document.getElementById('ou').value));
     const p=hm.split(':'), heure=parseInt(p[0],10)+' h'+(p[1]&&p[1]!=='00'?' '+p[1]:'');
     const sel=document.getElementById('quand'), iso=sel.options[sel.selectedIndex].dataset.iso;

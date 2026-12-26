@@ -68,7 +68,7 @@
   <header>
    <div class="brand">Le Cartographe</div>
    <h1>Parle-moi de ton projet</h1>
-   <p class="intro">10 questions pour me dire où tu en es. Ensuite, tu choisis le moment de notre appel&nbsp;: 30 minutes en visio, offertes et sans engagement.</p>
+   <p class="intro">8 questions pour me dire où tu en es. Ensuite, tu choisis le moment de notre appel&nbsp;: 30 minutes en visio, offertes et sans engagement.</p>
   </header>
 
   <div id="pas" class="msg hidden">
@@ -97,18 +97,6 @@
      <label class="opt"><input type="radio" name="avancement" value="Commencé, rien de lancé">J&rsquo;ai commencé, mais rien n&rsquo;est lancé</label>
      <label class="opt"><input type="radio" name="avancement" value="Lancé, ne décolle pas">Il est lancé, mais il ne décolle pas</label>
      <label class="opt"><input type="radio" name="avancement" value="Plusieurs idées">J&rsquo;ai plusieurs idées, je n&rsquo;ai pas choisi</label>
-    </div>
-    <p class="err" role="alert"></p>
-    <button type="button" class="suite auto">Continuer</button>
-   </section>
-   <section class="ecran" id="e3" data-auto="depuis">
-    <h2 class="q" id="l-e3" tabindex="-1">Depuis combien de temps tu y penses&nbsp;?</h2>
-
-    <div role="radiogroup" aria-labelledby="l-e3">
-     <label class="opt"><input type="radio" name="depuis" value="Moins de 6 mois">Moins de 6 mois</label>
-     <label class="opt"><input type="radio" name="depuis" value="De 6 mois à 1 an">De 6 mois à 1 an</label>
-     <label class="opt"><input type="radio" name="depuis" value="De 1 à 3 ans">De 1 à 3 ans</label>
-     <label class="opt"><input type="radio" name="depuis" value="Plus de 3 ans">Plus de 3 ans</label>
     </div>
     <p class="err" role="alert"></p>
     <button type="button" class="suite auto">Continuer</button>
@@ -150,19 +138,6 @@
     <p class="err" role="alert"></p>
     <button type="button" class="suite auto">Continuer</button>
    </section>
-   <section class="ecran" id="e8" data-auto="source">
-    <h2 class="q" id="l-e8" tabindex="-1">Comment as-tu connu Le Cartographe&nbsp;?</h2>
-
-    <div role="radiogroup" aria-labelledby="l-e8">
-     <label class="opt"><input type="radio" name="source" value="Instagram">Instagram</label>
-     <label class="opt"><input type="radio" name="source" value="TikTok">TikTok</label>
-     <label class="opt"><input type="radio" name="source" value="Facebook">Facebook</label>
-     <label class="opt"><input type="radio" name="source" value="Bouche-à-oreille">Quelqu&rsquo;un m&rsquo;en a parlé</label>
-     <label class="opt"><input type="radio" name="source" value="Autre">Autrement</label>
-    </div>
-    <p class="err" role="alert"></p>
-    <button type="button" class="suite auto">Continuer</button>
-   </section>
    <section class="ecran" id="e9">
     <h2 class="q" id="l-e9" tabindex="-1">Pour finir, comment je te joins&nbsp;?</h2>
     <label class="champ">Prénom<input type="text" name="prenom" autocomplete="given-name"></label>
@@ -188,19 +163,15 @@ const val = n => (new FormData(form).get(n) || '').toString().trim();
 function erreur(txt){ const p = E[i].querySelector('.err'); p.textContent = txt; p.classList.toggle('on', !!txt); }
 
 // Reprise des réponses déjà données dans « Je t'écoute » (même onglet, rien ne passe par l'adresse).
-const qs = new URLSearchParams(location.search);
 let repris = null; try { repris = JSON.parse(sessionStorage.getItem('ecoute') || 'null'); } catch (e) {}
 const TAB = { stade:{idee:'Une idée',commence:'Commencé, rien de lancé',lance:'Lancé, ne décolle pas',plusieurs:'Plusieurs idées'},
-  duree:{m6:'Moins de 6 mois',a1:'De 6 mois à 1 an',a3:'De 1 à 3 ans',p3:'Plus de 3 ans'},
   temps:{m3:'Moins de 3 h',h35:'3 à 5 h',h10:'5 à 10 h',p10:'Plus de 10 h'} };
 function coche(n, v){ if (v) form.querySelectorAll('[name="' + n + '"]').forEach(x => { x.checked = x.value === v; }); }
 if (repris) {
   form.projet.value = repris.projet || ''; form.objectif_30_jours.value = repris.objectif || '';
-  coche('avancement', TAB.stade[repris.stade]); coche('depuis', TAB.duree[repris.duree]); coche('heures', TAB.temps[repris.temps]);
+  coche('avancement', TAB.stade[repris.stade]); coche('heures', TAB.temps[repris.temps]);
   form.prenom.value = repris.prenom || ''; form.email.value = repris.email || '';
 }
-if (qs.get('prenom')) form.prenom.value = qs.get('prenom');
-if (qs.get('email')) form.email.value = qs.get('email');
 
 function montre(n, bouge){
   E[i].classList.remove('actif'); i = n; const e = E[i]; e.classList.add('actif');
@@ -208,7 +179,7 @@ function montre(n, bouge){
   $('retour').classList.toggle('hidden', i === 0);
   $('repris').classList.toggle('hidden', !(repris && i === 0));
   $('barre').style.width = Math.round((i + 1) / E.length * 100) + '%';
-  $('compte').textContent = i < 8 ? 'Question ' + (i + 1) + ' sur 10' : 'Questions 9 et 10 sur 10';
+  $('compte').textContent = i < 6 ? 'Question ' + (i + 1) + ' sur 8' : 'Questions 7 et 8 sur 8';
   if (e.dataset.auto) e.querySelector('.suite').classList.toggle('vu', !!val(e.dataset.auto));
   if (e.id === 'e4') $('l-e4').textContent = val('avancement') === 'Lancé, ne décolle pas' ? 'Qu\u2019est-ce qui fait qu\u2019il ne décolle pas\u00a0?' : 'Qu\u2019est-ce qui fait qu\u2019il n\u2019est pas encore lancé\u00a0?';
   if (bouge) { document.querySelector('.panel').scrollIntoView({ block:'start' }); $('l-' + e.id).focus({ preventScroll:true }); }
